@@ -1,0 +1,2077 @@
+[
+    {
+    "lecture_id": "L02",
+    "section_id": "L02.S1",
+    "section_title": "Motivation: similarity intuition",
+    "page_start": 1,
+    "page_end": 3,
+    "key_terms": ["nearest neighbor idea", "visual similarity", "classification", "example-based reasoning"],
+    "summary": "Introduces K-Nearest Neighbor via an image classification intuition test (dog breed identification) and prompts how humans solve it by comparing to similar examples. "
+    },
+    {
+    "lecture_id": "L02",
+    "section_id": "L02.S2",
+    "section_title": "Association and similarity principle",
+    "page_start": 4,
+    "page_end": 7,
+    "key_terms": ["association", "similar inputs similar outputs", "feature/target pairs", "distance measure"],
+    "summary": "States the foundational ML assumption that similar inputs produce similar outputs and frames the key challenge as defining representations and distance/similarity measures that make “similar” meaningful."
+    },
+    {
+    "lecture_id": "L02",
+    "section_id": "L02.S3",
+    "section_title": "Data vs information and processing",
+    "page_start": 8,
+    "page_end": 14,
+    "key_terms": ["data", "information", "transformations", "denoising", "normalization", "feature engineering"],
+    "summary": "Explains that processing can reorganize data to make information easier to access without adding information, and gives examples of transformations and feature design (e.g., normalization) that improve simple comparisons."
+    },
+    {
+    "lecture_id": "L02",
+    "section_id": "L02.S4",
+    "section_title": "Representing images, text, audio",
+    "page_start": 15,
+    "page_end": 20,
+    "key_terms": ["image matrix", "vectorization", "text tokenization", "audio waveform", "one-hot", "feature vector"],
+    "summary": "Shows how different modalities (images, text, audio, categorical/continuous data) can all be represented numerically, often as 1D vectors, and that reshaping may change convenience for computation but not information content."
+    },
+    {
+    "lecture_id": "L02",
+    "section_id": "L02.S5",
+    "section_title": "From samples to datasets",
+    "page_start": 21,
+    "page_end": 25,
+    "key_terms": ["dataset", "i.i.d.", "train/validation/test", "classification", "MNIST", "features and labels"],
+    "summary": "Defines datasets as samples from a distribution (often assumed i.i.d.), introduces supervised feature/label pairs, and uses MNIST to illustrate classification setup and basic data handling."
+    },
+    {
+    "lecture_id": "L02",
+    "section_id": "L02.S6",
+    "section_title": "Nearest neighbor algorithm",
+    "page_start": 26,
+    "page_end": 29,
+    "key_terms": ["1-NN", "argmin", "distance", "no training", "implementation", "effect of N"],
+    "summary": "Presents the nearest neighbor classifier as assigning a test label from the most similar training example, provides reference implementations, and demonstrates how predictions improve as the number of training samples increases."
+    },
+    {
+    "lecture_id": "L02",
+    "section_id": "L02.S7",
+    "section_title": "KNN and decision boundaries",
+    "page_start": 30,
+    "page_end": 34,
+    "key_terms": ["KNN", "K=1", "K=3", "majority vote", "smooth boundary", "Bayes optimal"],
+    "summary": "Extends 1-NN to K-NN (K>1), illustrating that larger K produces smoother, less outlier-sensitive decision boundaries, and summarizes practical properties and theoretical notes (e.g., asymptotic behavior vs Bayes error)."
+    },
+    {
+    "lecture_id": "L02",
+    "section_id": "L02.S8",
+    "section_title": "Classification evaluation basics",
+    "page_start": 35,
+    "page_end": 37,
+    "key_terms": ["classification error", "accuracy", "confusion matrix", "estimate variance", "test set size"],
+    "summary": "Defines classification error and accuracy, introduces confusion matrices for analyzing mistake patterns, and explains that performance estimates have variance that decreases with larger test sets while expected test error can improve with more training data."
+    },
+    {
+    "lecture_id": "L02",
+    "section_id": "L02.S9",
+    "section_title": "Applications, risks, recap",
+    "page_start": 38,
+    "page_end": 42,
+    "key_terms": ["DeepFace", "feature extraction", "nearest neighbor identity", "unintended consequences", "summary"],
+    "summary": "Gives a real-world KNN usage example (DeepFace-style pipeline), raises deployment/ethics considerations, then wraps up key takeaways and includes a worked confusion-matrix example and brief course logistics."
+    },
+    
+    
+    {
+    "lecture_id": "L03",
+    "section_id": "L03.S1",
+    "section_title": "Recap and Learning Principle",
+    "page_start": 1,
+    "page_end": 5,
+    "key_terms": ["features", "labels", "dataset splits", "classification", "regression", "similarity assumption"],
+    "summary": "Recaps core ML framing (samples/datasets, train/val/test) and introduces the key assumption: similar features imply similar targets, motivating representation and similarity design."
+    },
+    {
+    "lecture_id": "L03",
+    "section_id": "L03.S2",
+    "section_title": "Distance and Similarity Measures",
+    "page_start": 6,
+    "page_end": 10,
+    "key_terms": ["L2 distance", "L1 distance", "dot product", "cosine similarity", "unit vectors"],
+    "summary": "Defines common distance/similarity functions (L2, L1, dot product, cosine) and compares their behavior, including when cosine and L2 relate under normalization."
+    },
+    {
+    "lecture_id": "L03",
+    "section_id": "L03.S3",
+    "section_title": "KNN for Classification Example",
+    "page_start": 11,
+    "page_end": 13,
+    "key_terms": ["KNN classification", "nearest neighbor", "feature space", "decision behavior"],
+    "summary": "Uses standing/sitting height scatterplots to illustrate nearest-neighbor classification behavior and how the chosen distance metric affects which points are considered nearest."
+    },
+    {
+    "lecture_id": "L03",
+    "section_id": "L03.S4",
+    "section_title": "KNN Regression Basics",
+    "page_start": 14,
+    "page_end": 23,
+    "key_terms": ["KNN regression", "K neighbors", "average target", "1NN", "3NN", "smoothing"],
+    "summary": "Introduces KNN regression as predicting by averaging the K nearest neighbors’ target values, then visualizes predictions for different K (e.g., 1NN vs 3NN) to show smoothing effects."
+    },
+    {
+    "lecture_id": "L03",
+    "section_id": "L03.S5",
+    "section_title": "Regression Error and Dataset",
+    "page_start": 24,
+    "page_end": 29,
+    "key_terms": ["RMSE", "MAE", "R2", "temperature dataset", "feature engineering", "normalization"],
+    "summary": "Presents regression evaluation metrics (RMSE, MAE, R2) and a temperature forecasting dataset setup, then motivates feature reframing (relative temperatures) and discusses how to pick K."
+    },
+    {
+    "lecture_id": "L03",
+    "section_id": "L03.S6",
+    "section_title": "Choosing K and Generalization",
+    "page_start": 30,
+    "page_end": 33,
+    "key_terms": ["validation set", "hyperparameter selection", "overfitting", "underfitting", "bias-variance", "generalization error"],
+    "summary": "Selects K via validation error and explains how K controls model complexity, leading to overfitting/underfitting and the bias–variance trade-off; defines training error, test error, and generalization error sources."
+    },
+    {
+    "lecture_id": "L03",
+    "section_id": "L03.S7",
+    "section_title": "Quiz and Key Takeaways",
+    "page_start": 34,
+    "page_end": 36,
+    "key_terms": ["quiz", "similarity measures", "KNN classification vs regression", "irreducible error", "bias", "variance"],
+    "summary": "Includes checkpoint questions and summarizes what to remember: similarity measures, KNN for classification vs regression, and decomposing test error into irreducible error, bias, and variance, with a brief pointer to the next lecture."
+    },
+    
+    
+    {
+    "lecture_id": "L04",
+    "section_id": "L04.S1",
+    "section_title": "Similarity and retrieval motivation",
+    "page_start": 1,
+    "page_end": 3,
+    "key_terms": ["similarity", "distance metrics", "nearest neighbors", "retrieval", "high-dimensional data"],
+    "summary": "Introduces similarity search as a core operation for ML (retrieval, KNN-style reasoning) and motivates why efficient nearest-neighbor lookup matters, especially in high-dimensional settings."
+    },
+    {
+    "lecture_id": "L04",
+    "section_id": "L04.S2",
+    "section_title": "Brute-force search and FAISS",
+    "page_start": 4,
+    "page_end": 8,
+    "key_terms": ["brute-force kNN", "time complexity", "vector search", "FAISS", "indexing"],
+    "summary": "Covers the baseline brute-force similarity search cost and introduces practical optimized libraries (e.g., FAISS) and engineering considerations for scalable retrieval."
+    },
+    {
+    "lecture_id": "L04",
+    "section_id": "L04.S3",
+    "section_title": "Approximate search with LSH",
+    "page_start": 9,
+    "page_end": 16,
+    "key_terms": ["LSH", "random projection", "hash bits", "bucket", "precision", "recall", "approximate nearest neighbors"],
+    "summary": "Presents locality-sensitive hashing (including random projection LSH), how bit-length controls bucket granularity, and the trade-offs between speed and retrieval quality (precision/recall)."
+    },
+    {
+    "lecture_id": "L04",
+    "section_id": "L04.S4",
+    "section_title": "Practice: retrieval question",
+    "page_start": 17,
+    "page_end": 17,
+    "key_terms": ["practice question", "retrieval", "LSH", "precision-recall tradeoff"],
+    "summary": "A targeted practice checkpoint to reinforce retrieval and approximate search concepts from the prior sections."
+    },
+    {
+    "lecture_id": "L04",
+    "section_id": "L04.S5",
+    "section_title": "Clustering and K-means basics",
+    "page_start": 18,
+    "page_end": 20,
+    "key_terms": ["clustering", "unsupervised learning", "K-means", "centroids", "assign-update"],
+    "summary": "Introduces clustering as unsupervised grouping and begins K-means with its core intuition: alternating assignments to centroids and centroid updates."
+    },
+    {
+    "lecture_id": "L04",
+    "section_id": "L04.S6",
+    "section_title": "K-means objective and pitfalls",
+    "page_start": 21,
+    "page_end": 25,
+    "key_terms": ["within-cluster SSE", "local minima", "initialization", "K choice", "non-convex optimization"],
+    "summary": "Details the K-means objective, algorithm behavior, and common failure modes such as sensitivity to initialization, poor fits to non-spherical clusters, and difficulty choosing K."
+    },
+    {
+    "lecture_id": "L04",
+    "section_id": "L04.S7",
+    "section_title": "Clustering evaluation and examples",
+    "page_start": 26,
+    "page_end": 29,
+    "key_terms": ["purity", "RMSE", "cluster evaluation", "ground truth labels", "tradeoffs"],
+    "summary": "Discusses how to evaluate clustering (e.g., purity versus distance-based errors) and uses examples/practice to highlight that different metrics capture different notions of “good” clusters."
+    },
+    {
+    "lecture_id": "L04",
+    "section_id": "L04.S8",
+    "section_title": "Hierarchical K-means for scale",
+    "page_start": 30,
+    "page_end": 43,
+    "key_terms": ["hierarchical K-means", "tree of clusters", "branching factor", "log-time lookup", "approximation"],
+    "summary": "Builds hierarchical K-means as repeated K-way clustering to form a cluster tree, emphasizing fast training/lookup advantages and the main downside: approximate (not always optimal) assignments."
+    },
+    {
+    "lecture_id": "L04",
+    "section_id": "L04.S9",
+    "section_title": "Agglomerative clustering and linkages",
+    "page_start": 44,
+    "page_end": 46,
+    "key_terms": ["agglomerative clustering", "linkage", "dendrogram", "connectivity", "manifold structure"],
+    "summary": "Introduces agglomerative (bottom-up) hierarchical clustering, linkage choices, and how connectivity-aware clustering can better reflect non-linear structure in data."
+    },
+    {
+    "lecture_id": "L04",
+    "section_id": "L04.S10",
+    "section_title": "Homework links and key takeaways",
+    "page_start": 47,
+    "page_end": 49,
+    "key_terms": ["homework", "review", "FAISS", "LSH", "clustering summary", "K-means"],
+    "summary": "Wraps up with homework pointers and a concise summary of what to remember: optimized retrieval (FAISS), approximate methods (LSH), and clustering methods with K-means as the baseline."
+    },
+    
+    
+    
+    {
+    "lecture_id": "L05",
+    "section_id": "L05.S1",
+    "section_title": "Intro and recap",
+    "page_start": 1,
+    "page_end": 2,
+    "key_terms": ["dimensionality reduction", "PCA", "low-D embeddings", "KNN", "retrieval", "clustering"],
+    "summary": "Introduces dimensionality reduction (PCA and low-D embeddings) and briefly recaps prior topics (KNN, error, retrieval/clustering) that motivate the need for compact representations. "
+    },
+    {
+    "lecture_id": "L05",
+    "section_id": "L05.S2",
+    "section_title": "Clustering carryover slides",
+    "page_start": 3,
+    "page_end": 7,
+    "key_terms": ["hierarchical k-means", "branching factor", "agglomerative clustering", "linkage", "manifold connectivity", "applications"],
+    "summary": "Covers hierarchical k-means speed advantages and tradeoffs, then introduces agglomerative clustering (merge strategy, linkage choices) and where clustering is used for quantization, search, and structure discovery. "
+    },
+    {
+    "lecture_id": "L05",
+    "section_id": "L05.S3",
+    "section_title": "Dimensionality reduction goals",
+    "page_start": 8,
+    "page_end": 10,
+    "key_terms": ["compression", "visualization", "reconstruction", "discriminative features", "neighborhood preservation", "manifold learning"],
+    "summary": "States why we reduce dimension (compression, faster retrieval, visualization) and outlines criteria for “good” reduction (reconstruction, discriminative info, or neighborhood structure), previewing PCA vs manifold/embedding methods. "
+    },
+    {
+    "lecture_id": "L05",
+    "section_id": "L05.S4",
+    "section_title": "Linear algebra key terms",
+    "page_start": 11,
+    "page_end": 16,
+    "key_terms": ["projection", "translation", "scaling", "rotation", "rank", "eigenvectors", "eigenvalues", "SVD"],
+    "summary": "Reviews the core linear algebra concepts needed for PCA: vectors/matrices as data and projections, centering (translation), scaling, rotations/orthonormal bases, matrix rank, eigenvectors/eigenvalues, and SVD relationships. "
+    },
+    {
+    "lecture_id": "L05",
+    "section_id": "L05.S5",
+    "section_title": "PCA intuition and geometry",
+    "page_start": 17,
+    "page_end": 20,
+    "key_terms": ["orthogonal directions", "variance", "center and rotate", "drop low-variance axes", "principal components"],
+    "summary": "Builds intuition for PCA as centering and rotating axes to align with directions of maximum variance, then approximating data by dropping coordinates with the least variance (lower-dimensional representation). "
+    },
+    {
+    "lecture_id": "L05",
+    "section_id": "L05.S6",
+    "section_title": "PCA objective and solution",
+    "page_start": 21,
+    "page_end": 24,
+    "key_terms": ["covariance matrix", "Rayleigh quotient", "Lagrange multiplier", "largest eigenvalue", "explained variance", "choose r"],
+    "summary": "Formalizes PCA as maximizing variance of projected centered data under a unit-norm constraint, yielding eigenvectors of the covariance matrix; also discusses choosing subspace dimension r via eigenvalue decay and the MSE reconstruction view. "
+    },
+    {
+    "lecture_id": "L05",
+    "section_id": "L05.S7",
+    "section_title": "PCA in Python",
+    "page_start": 25,
+    "page_end": 24,
+    "key_terms": ["sklearn PCA", "eigendecomposition", "components_", "explained_variance_", "numerical precision"],
+    "summary": "Demonstrates computing PCA via covariance eigendecomposition and via a library PCA routine, emphasizing that eigenvalues match explained variance and components match up to numerical precision. "
+    },
+    {
+    "lecture_id": "L05",
+    "section_id": "L05.S8",
+    "section_title": "Eigenfaces and reconstruction",
+    "page_start": 25,
+    "page_end": 32,
+    "key_terms": ["eigenfaces", "face space", "weights", "reconstruction", "variance vs perception", "MNIST example"],
+    "summary": "Applies PCA to aligned face images (eigenfaces), visualizes principal directions of appearance variation, and shows reconstruction quality as the number of PCs increases, noting variance/MSE preservation may not match perceptual quality; includes a similar MNIST digit example with variance explained curves. "
+    },
+    {
+    "lecture_id": "L05",
+    "section_id": "L05.S9",
+    "section_title": "PCA visualization in 2D",
+    "page_start": 33,
+    "page_end": 34,
+    "key_terms": ["2D PCA", "scatter plot", "class overlap", "visualization subset"],
+    "summary": "Uses PCA to map MNIST into 2D for visualization, illustrating that linear variance-preserving projections can reveal some structure but also produce overlap across classes. "
+    },
+    {
+    "lecture_id": "L05",
+    "section_id": "L05.S10",
+    "section_title": "MDS and IsoMap",
+    "page_start": 35,
+    "page_end": 40,
+    "key_terms": ["MDS", "non-metric MDS", "pairwise distances", "distance ordering", "geodesic distance", "adjacency graph"],
+    "summary": "Introduces manifold/embedding methods that prioritize preserving relationships between points: MDS (preserve pairwise distances), non-metric MDS (preserve distance orderings), and IsoMap (MDS using graph-based shortest-path/geodesic distances), with MNIST comparisons. "
+    },
+    {
+    "lecture_id": "L05",
+    "section_id": "L05.S11",
+    "section_title": "t-SNE and comparisons",
+    "page_start": 41,
+    "page_end": 44,
+    "key_terms": ["t-SNE", "local similarity", "KL divergence", "PCA preprocessing", "method comparison"],
+    "summary": "Explains t-SNE as optimizing low-D coordinates to match neighbor-similarity distributions (minimizing KL divergence), notes why PCA preprocessing is often used, and references side-by-side comparisons across PCA/MDS/IsoMap/t-SNE. "
+    },
+    {
+    "lecture_id": "L05",
+    "section_id": "L05.S12",
+    "section_title": "UMAP and wrap-up",
+    "page_start": 45,
+    "page_end": 50,
+    "key_terms": ["UMAP", "local manifold structure", "hyperparameters", "neighbors", "epochs", "summary takeaways"],
+    "summary": "Presents UMAP’s manifold assumptions and practical hyperparameters (neighbors, embedding dimension, separation, epochs), shows MNIST runtime/scale examples, and concludes with a summary comparing PCA vs distance/local-structure-preserving embeddings plus next-lecture preview. "
+    },
+    
+    
+    
+    {
+    "lecture_id": "L06",
+    "section_id": "L06.S1",
+    "section_title": "Recap and Lecture Goals",
+    "page_start": 1,
+    "page_end": 3,
+    "key_terms": ["PCA", "MDS", "Isomap", "t-SNE", "UMAP", "linear regression", "regularization"],
+    "summary": "Recaps dimensionality-reduction methods from last class and previews today’s topics: linear regression and regularization, including how regularization affects models and how to choose its parameters. "
+    },
+    {
+    "lecture_id": "L06",
+    "section_id": "L06.S2",
+    "section_title": "Linear Models and Least Squares",
+    "page_start": 4,
+    "page_end": 8,
+    "key_terms": ["linear model", "w^T x + b", "linear regressor", "R^2", "least squares", "pseudoinverse", "design matrix"],
+    "summary": "Defines linear models and linear regression, introduces the least-squares objective and R^2 intuition, and shows the matrix/pseudoinverse view of training plus a short in-lecture question checkpoint. "
+    },
+    {
+    "lecture_id": "L06",
+    "section_id": "L06.S3",
+    "section_title": "Regularization: L1 vs L2",
+    "page_start": 9,
+    "page_end": 10,
+    "key_terms": ["regularization", "L2", "ridge", "L1", "lasso", "sparsity", "feature selection", "bias-variance"],
+    "summary": "Adds parameter penalties to the linear regression objective and contrasts L2 (strongly penalizes large weights) with L1 (encourages sparse weights and can select features), motivating regularization as biasing weights toward 0 to reduce variance. "
+    },
+    {
+    "lecture_id": "L06",
+    "section_id": "L06.S4",
+    "section_title": "Hyperparameter Selection Methods",
+    "page_start": 11,
+    "page_end": 16,
+    "key_terms": ["hyperparameters", "lambda", "validation set", "grid search", "random search", "line search", "cross-validation", "LOOCV"],
+    "summary": "Explains that hyperparameters (e.g., regularization strength λ) must be chosen via validation procedures, then covers practical search strategies (coarse-to-fine scaling, grid/line/random search) and cross-validation for limited data, with embedded question links. "
+    },
+    {
+    "lecture_id": "L06",
+    "section_id": "L06.S5",
+    "section_title": "Data Transformations and Outliers",
+    "page_start": 17,
+    "page_end": 18,
+    "key_terms": ["feature transform", "histograms", "log transform", "outliers", "robust regression", "absolute error", "m-estimation"],
+    "summary": "Highlights that linear modeling may require transforming variables (guided by distributions/plots) and notes standard least squares can be sensitive to outliers, motivating robust alternatives like absolute-error objectives or sample-weighted approaches. "
+    },
+    {
+    "lecture_id": "L06",
+    "section_id": "L06.S6",
+    "section_title": "Linear Regression vs KNN Summary",
+    "page_start": 19,
+    "page_end": 22,
+    "key_terms": ["extrapolation", "nonlinear fit", "interpretability", "elastic net", "when to use", "when not to use", "takeaways"],
+    "summary": "Compares linear regression to KNN (nonlinear fitting vs extrapolation and interpretability), then summarizes assumptions, design choices (L1/L2/elastic, alternative losses), and final takeaways plus next-topic preview. "
+    },
+    
+    
+    
+    {
+    "lecture_id": "L07",
+    "section_id": "L07.S1",
+    "section_title": "Linear models overview",
+    "page_start": 1,
+    "page_end": 3,
+    "key_terms": ["linear model", "w^T x + b", "linear classifier", "linear regressor", "logistic regression", "SVM"],
+    "summary": "Introduces linear models (weighted sums of features), distinguishes classification vs regression, and previews the two main linear classifiers covered: logistic regression and SVM. "
+    },
+    {
+    "lecture_id": "L07",
+    "section_id": "L07.S2",
+    "section_title": "Linear separability basics",
+    "page_start": 4,
+    "page_end": 7,
+    "key_terms": ["linear separability", "hyperplane", "decision boundary", "margin", "training error"],
+    "summary": "Defines linear separability and decision boundaries, highlights that higher dimensions make separability easier, and motivates choosing the “best” separating line using objectives that encourage correct classification with margin. "
+    },
+    {
+    "lecture_id": "L07",
+    "section_id": "L07.S3",
+    "section_title": "Logistic regression intuition",
+    "page_start": 8,
+    "page_end": 9,
+    "key_terms": ["log odds", "logit", "sigmoid", "probability model", "binary classification"],
+    "summary": "Explains logistic regression as modeling the log-odds as a linear function of features, yielding probabilities via the logistic function and placing the decision boundary where class probabilities are equal. "
+    },
+    {
+    "lecture_id": "L07",
+    "section_id": "L07.S4",
+    "section_title": "Logistic loss derivation",
+    "page_start": 10,
+    "page_end": 10,
+    "key_terms": ["maximum likelihood", "log-likelihood", "negative log loss", "i.i.d. assumption"],
+    "summary": "Derives logistic regression training as maximum likelihood (product over examples), converts to log-likelihood (sum), and then to a standard minimization of negative log-likelihood. "
+    },
+    {
+    "lecture_id": "L07",
+    "section_id": "L07.S5",
+    "section_title": "Logistic regression training",
+    "page_start": 11,
+    "page_end": 16,
+    "key_terms": ["regularization", "L2 penalty", "L1 penalty", "sparsity", "multiclass softmax", "weight inspection"],
+    "summary": "Gives the logistic regression algorithm (training objective and prediction), introduces L2 vs L1 regularization (including sparsity/feature selection with L1), and shows interpreting learned weights (e.g., digit pixel weights). "
+    },
+    {
+    "lecture_id": "L07",
+    "section_id": "L07.S6",
+    "section_title": "Logistic vs SVM objective",
+    "page_start": 17,
+    "page_end": 17,
+    "key_terms": ["objective functions", "likelihood", "margin", "support vectors", "confidence threshold"],
+    "summary": "Contrasts logistic regression (every example contributes to likelihood-based loss) with SVM (focuses on making all examples sufficiently confident and depends on a minimal set of critical points). "
+    },
+    {
+    "lecture_id": "L07",
+    "section_id": "L07.S7",
+    "section_title": "SVM margins and formulation",
+    "page_start": 18,
+    "page_end": 22,
+    "key_terms": ["margin", "support vector", "maximize margin", "primal optimization", "hinge loss", "C parameter"],
+    "summary": "Defines margin and support vectors, explains why maximizing margin can improve generalization, and presents SVM optimization for separable and non-separable cases using hinge loss with penalty parameter C. "
+    },
+    {
+    "lecture_id": "L07",
+    "section_id": "L07.S8",
+    "section_title": "Slack, dual, sparsity",
+    "page_start": 23,
+    "page_end": 27,
+    "key_terms": ["slack penalty", "soft margin", "representer theorem", "dual variables alpha", "primal vs dual", "sparse support vectors"],
+    "summary": "Interprets hinge loss geometry and slack/soft-margin behavior, introduces the representer theorem and dual formulation, and emphasizes sparsity of α where only support vectors have non-zero weights. "
+    },
+    {
+    "lecture_id": "L07",
+    "section_id": "L07.S9",
+    "section_title": "Kernels and non-linear SVM",
+    "page_start": 28,
+    "page_end": 31,
+    "key_terms": ["kernel trick", "polynomial kernel", "RBF kernel", "sigma", "similarity function", "non-linear decision"],
+    "summary": "Introduces kernel functions (linear, polynomial, Gaussian/RBF) enabling non-linear decision boundaries, and shows how decreasing RBF σ makes behavior more like nearest neighbor; includes in-lecture questions. "
+    },
+    {
+    "lecture_id": "L07",
+    "section_id": "L07.S10",
+    "section_title": "SVM applications and recap",
+    "page_start": 32,
+    "page_end": 38,
+    "key_terms": ["Dalal-Triggs", "HOG", "sliding window detection", "parameter tuning", "feature learning", "takeaways"],
+    "summary": "Presents a classic SVM application (HOG + linear SVM for pedestrian detection), summarizes practical guidance and limitations (tuning, kernel cost, lack of feature learning), and closes with key takeaways and the next topic (Naive Bayes). "
+    },
+    
+    
+    
+    {
+    "lecture_id": "L08",
+    "section_id": "L08.S1",
+    "section_title": "Recap and lecture plan",
+    "page_start": 1,
+    "page_end": 3,
+    "key_terms": ["nearest neighbor", "logistic regression", "linear regression", "probabilistic models", "naive Bayes"],
+    "summary": "Recaps major models seen so far and outlines the lecture focus: probabilistic modeling, Naïve Bayes (assumptions, estimation, prediction), and a semi-naïve Bayes detector use case. "
+    },
+    {
+    "lecture_id": "L08",
+    "section_id": "L08.S2",
+    "section_title": "Probability and Bayes rule",
+    "page_start": 4,
+    "page_end": 7,
+    "key_terms": ["probability interpretation", "joint probability", "conditional probability", "Bayes rule", "marginalization", "law of total probability"],
+    "summary": "Defines probability as an expectation under information/assumptions, then introduces joint vs conditional probability, Bayes rule, and marginalization / total probability (sums or integrals for continuous variables). "
+    },
+    {
+    "lecture_id": "L08",
+    "section_id": "L08.S3",
+    "section_title": "Counting-based estimation examples",
+    "page_start": 8,
+    "page_end": 11,
+    "key_terms": ["frequency estimation", "MLE intuition", "discrete variables", "counts to probabilities", "prior probability"],
+    "summary": "Shows how to estimate probabilities for discrete variables by counting occurrences, including a simple rain example and a contingency-table example converting counts into priors and conditionals. "
+    },
+    {
+    "lecture_id": "L08",
+    "section_id": "L08.S4",
+    "section_title": "Independence and probabilistic prediction",
+    "page_start": 12,
+    "page_end": 15,
+    "key_terms": ["independence", "high-dimensional dependence", "argmax decision rule", "P(y|x)", "indicator function", "notation"],
+    "summary": "Defines independence and motivates why full dependency modeling becomes hard with many variables, then frames prediction as choosing y that maximizes a probabilistic objective and introduces notation (feature/sample indices, indicator δ). "
+    },
+    {
+    "lecture_id": "L08",
+    "section_id": "L08.S5",
+    "section_title": "Spam classification motivation",
+    "page_start": 16,
+    "page_end": 17,
+    "key_terms": ["spam detection", "text features", "data sparsity", "generalization", "exact match issue"],
+    "summary": "Uses SMS spam filtering to motivate probabilistic modeling: exact messages rarely repeat, so modeling must generalize beyond memorizing observed strings. "
+    },
+    {
+    "lecture_id": "L08",
+    "section_id": "L08.S6",
+    "section_title": "Naive Bayes model and algorithm",
+    "page_start": 18,
+    "page_end": 21,
+    "key_terms": ["naive Bayes", "conditional independence", "likelihood", "prior", "log joint probability", "spam score"],
+    "summary": "Introduces the Naïve Bayes conditional-independence assumption, derives the decision rule via products (or sums in log space), and presents training/prediction steps plus the log-likelihood “spam score” comparison to avoid underflow. "
+    },
+    {
+    "lecture_id": "L08",
+    "section_id": "L08.S7",
+    "section_title": "Parameter estimation: MLE and MAP",
+    "page_start": 22,
+    "page_end": 25,
+    "key_terms": ["MLE", "MAP", "Bernoulli", "categorical", "priors", "Laplace smoothing", "alpha"],
+    "summary": "Explains estimating likelihood parameters with MLE vs MAP, including Bernoulli/categorical forms and how priors (e.g., adding α pseudo-counts) prevent zero probabilities and stabilize estimates under limited data. "
+    },
+    {
+    "lecture_id": "L08",
+    "section_id": "L08.S8",
+    "section_title": "Quiz checkpoint Q1–Q3",
+    "page_start": 26,
+    "page_end": 26,
+    "key_terms": ["quiz", "review", "probability", "naive Bayes", "MLE vs MAP"],
+    "summary": "In-class checkpoint for questions Q1–Q3 covering probability rules and Naïve Bayes estimation concepts. "
+    },
+    {
+    "lecture_id": "L08",
+    "section_id": "L08.S9",
+    "section_title": "Continuous features and Gaussian NB",
+    "page_start": 27,
+    "page_end": 31,
+    "key_terms": ["continuous features", "Gaussian naive Bayes", "mean", "variance", "variance prior", "mixed distributions", "NB regression"],
+    "summary": "Extends Naïve Bayes to continuous variables using Gaussian likelihoods (estimating μ and σ), adds a variance prior/ε for stability, and shows how NB can support mixed models and even continuous prediction (regression) via closed-form optimization/weighted averages. "
+    },
+    {
+    "lecture_id": "L08",
+    "section_id": "L08.S10",
+    "section_title": "Use case and takeaways",
+    "page_start": 32,
+    "page_end": 36,
+    "key_terms": ["semi-naive Bayes", "object detection", "feature groups", "pros and cons", "log-likelihood", "next: EM"],
+    "summary": "Includes a second quiz checkpoint (Q4–Q6), then presents a “semi-naïve Bayes” object detector idea (small feature groups), summarizes Naïve Bayes pros/cons and key reminders, and previews next week’s EM and density estimation. "
+    },
+    
+    
+    
+    {
+    "lecture_id": "L09",
+    "section_id": "L09.S1",
+    "section_title": "Intro and Schedule",
+    "page_start": 1,
+    "page_end": 3,
+    "key_terms": ["EM algorithm", "Applied Machine Learning", "schedule", "HW2", "Exam 1"],
+    "summary": "Introduces the EM Algorithm lecture and notes upcoming course logistics before setting up the core theme of shared structure across several problems. "
+    },
+    {
+    "lecture_id": "L09",
+    "section_id": "L09.S2",
+    "section_title": "Latent Variable Problem Examples",
+    "page_start": 4,
+    "page_end": 9,
+    "key_terms": ["latent variables", "missing data", "bad annotators", "segmentation", "topic models"],
+    "summary": "Presents three motivating examples (untrustworthy annotators, foreground/background segmentation, and topic models) and identifies their common structure as latent-variable (“missing data”) problems."
+    },
+    {
+    "lecture_id": "L09",
+    "section_id": "L09.S3",
+    "section_title": "Bad Annotator Model Setup",
+    "page_start": 10,
+    "page_end": 11,
+    "key_terms": ["Gaussian", "uniform", "prior", "pi_z", "mu_i", "sigma", "z_a"],
+    "summary": "Defines the bad-annotator probabilistic model (good annotators: Gaussian around true image mean; bad annotators: uniform) and clarifies notation and the three sub-questions needed to solve it."
+    },
+    {
+    "lecture_id": "L09",
+    "section_id": "L09.S4",
+    "section_title": "MLE for Mean and Variance",
+    "page_start": 12,
+    "page_end": 15,
+    "key_terms": ["maximum likelihood", "log-likelihood", "derivative", "mean estimate", "variance estimate", "independence"],
+    "summary": "Reviews maximum likelihood estimation for a Gaussian score model, deriving closed-form updates for the per-image mean and shared standard deviation, and shows how these behave in code when labels are known vs unknown."
+    },
+    {
+    "lecture_id": "L09",
+    "section_id": "L09.S5",
+    "section_title": "Probabilistic Inference Basics",
+    "page_start": 16,
+    "page_end": 21,
+    "key_terms": ["posterior", "Bayes rule", "conditional probability", "total probability", "p(z|x,theta)"],
+    "summary": "Develops the general inference recipe for computing posterior label probabilities from model likelihoods and priors, then applies it to infer whether each annotator is good given observed scores."
+    },
+    {
+    "lecture_id": "L09",
+    "section_id": "L09.S6",
+    "section_title": "Latent Variables: Iterative Solution",
+    "page_start": 22,
+    "page_end": 25,
+    "key_terms": ["initialize parameters", "soft labels", "weighted estimation", "convergence", "iterative refinement"],
+    "summary": "Motivates solving latent variables and parameters jointly via an intuitive loop: initialize parameters, compute probabilities of hidden variables, re-estimate parameters weighted by those probabilities, and repeat."
+    },
+    {
+    "lecture_id": "L09",
+    "section_id": "L09.S7",
+    "section_title": "EM Objective and Jensen Bound",
+    "page_start": 26,
+    "page_end": 29,
+    "key_terms": ["likelihood", "joint probability", "log-sum", "Jensen's inequality", "lower bound"],
+    "summary": "Formulates EM as maximizing data likelihood when latent variables make direct optimization intractable, then introduces Jensen’s inequality to convert a hard log-of-sum into a tractable lower-bound objective."
+    },
+    {
+    "lecture_id": "L09",
+    "section_id": "L09.S8",
+    "section_title": "E-step and M-step Equations",
+    "page_start": 30,
+    "page_end": 31,
+    "key_terms": ["E-step", "M-step", "expected log-likelihood", "q(z)", "parameter update", "theta^(t)"],
+    "summary": "States the EM update rules: the E-step computes a posterior over latent variables given current parameters, and the M-step maximizes the expected complete-data log-likelihood under that posterior."
+    },
+    {
+    "lecture_id": "L09",
+    "section_id": "L09.S9",
+    "section_title": "EM E-step for Annotators",
+    "page_start": 32,
+    "page_end": 36,
+    "key_terms": ["factorization", "marginalization", "rearrange sums", "p(z_a|s_a)", "responsibilities"],
+    "summary": "Works through the annotator problem’s E-step, expanding the joint distribution, rearranging sums to marginalize other latent variables, and recovering the practical computation of soft annotator-goodness probabilities."
+    },
+    {
+    "lecture_id": "L09",
+    "section_id": "L09.S10",
+    "section_title": "Annotator M-step and Demo",
+    "page_start": 37,
+    "page_end": 39,
+    "key_terms": ["weighted MLE", "mu update", "sigma update", "pi update", "local optimum", "monotonic likelihood"],
+    "summary": "Derives the M-step updates for μ, σ, and the good-annotator prior using responsibility weights, then summarizes EM properties: each iteration increases likelihood and converges to a local maximum."
+    },
+    {
+    "lecture_id": "L09",
+    "section_id": "L09.S11",
+    "section_title": "Hard EM and Wrap-up",
+    "page_start": 40,
+    "page_end": 43,
+    "key_terms": ["hard EM", "MAP assignment", "k-means", "advantages", "limitations", "next class"],
+    "summary": "Introduces Hard EM (assigning most-likely latent values instead of soft posteriors) with k-means as an example, then lists what to remember and previews upcoming density-estimation topics."
+    },
+    
+    
+    
+    {
+    "lecture_id": "L10",
+    "section_id": "L10.S1",
+    "section_title": "Recap and lecture goals",
+    "page_start": 1,
+    "page_end": 3,
+    "key_terms": ["EM recap", "PDF estimation", "P(x)", "P(x|y)", "anomaly detection"],
+    "summary": "Recaps key EM facts, then motivates why we estimate probability densities for tasks like classification, anomaly detection, and prediction, emphasizing that continuous variables require more than simple counting. "
+    },
+    {
+    "lecture_id": "L10",
+    "section_id": "L10.S2",
+    "section_title": "PDF basics and intuition",
+    "page_start": 4,
+    "page_end": 6,
+    "key_terms": ["PDF rules", "integral equals 1", "nonnegativity", "smoothness", "density to probability"],
+    "summary": "Covers the core rules of PDFs (nonnegative, integrates to 1) and builds intuition for converting density into probability via integrating over intervals, with examples of probabilities from a continuous curve. "
+    },
+    {
+    "lecture_id": "L10",
+    "section_id": "L10.S3",
+    "section_title": "1D density estimation overview",
+    "page_start": 7,
+    "page_end": 8,
+    "key_terms": ["1D PDFs", "samples", "parametric", "histogram", "KDE"],
+    "summary": "Introduces common 1D scenarios where counting is impractical, then outlines three main ways to estimate a density from samples: fit a parametric model, discretize into bins (histogram), or use kernel density estimation. "
+    },
+    {
+    "lecture_id": "L10",
+    "section_id": "L10.S4",
+    "section_title": "Model families for PDFs",
+    "page_start": 9,
+    "page_end": 9,
+    "key_terms": ["parametric", "semi-parametric", "non-parametric", "high dimension", "smoothness"],
+    "summary": "Compares parametric, semi-parametric, and non-parametric PDF estimators, discussing when each works well (e.g., smooth low-D) and when each struggles (e.g., high-dimensional data). "
+    },
+    {
+    "lecture_id": "L10",
+    "section_id": "L10.S5",
+    "section_title": "Common parametric distributions",
+    "page_start": 10,
+    "page_end": 12,
+    "key_terms": ["Gaussian", "exponential", "beta", "tails", "support"],
+    "summary": "Reviews key properties and use-cases of Gaussian (CLT, light tails), exponential (positive support, heavy-tailed), and beta (0–1 support with flexible shapes) as building blocks for modeling continuous variables. "
+    },
+    {
+    "lecture_id": "L10",
+    "section_id": "L10.S6",
+    "section_title": "Mixture of Gaussians and EM",
+    "page_start": 13,
+    "page_end": 15,
+    "key_terms": ["mixture of Gaussians", "components", "latent z", "EM", "responsibilities"],
+    "summary": "Introduces Mixture of Gaussians as a flexible semi-parametric density model, then outlines EM-based estimation (initialize, compute responsibilities, update parameters) for fitting the mixture to data. "
+    },
+    {
+    "lecture_id": "L10",
+    "section_id": "L10.S7",
+    "section_title": "Histograms and binning choices",
+    "page_start": 16,
+    "page_end": 17,
+    "key_terms": ["discretization", "bins", "equal width", "equal count", "K-means binning"],
+    "summary": "Explains histogram-based density estimation as discretize-then-count (with normalization by bin width) and provides practical guidance for choosing binning strategies such as equal-width vs equal-count bins depending on goals like tail analysis and group comparisons. "
+    },
+    {
+    "lecture_id": "L10",
+    "section_id": "L10.S8",
+    "section_title": "Kernel density estimation",
+    "page_start": 18,
+    "page_end": 19,
+    "key_terms": ["KDE", "kernel", "bandwidth", "smoothness", "rule of thumb"],
+    "summary": "Presents KDE as a boundary-free alternative to histograms using weighted counts around each query point, emphasizing bandwidth as the key hyperparameter controlling smoothness and noting efficiency via discretization. "
+    },
+    {
+    "lecture_id": "L10",
+    "section_id": "L10.S9",
+    "section_title": "Hyperparameters and evaluation",
+    "page_start": 20,
+    "page_end": 21,
+    "key_terms": ["train/val/test", "log likelihood", "bandwidth selection", "num bins", "num components"],
+    "summary": "Describes how to choose PDF estimator hyperparameters (bins, bandwidth, number of mixture components) using a train/validation split and average log-likelihood, and how to compare models on held-out test log-likelihood; includes suggested datasets for experimentation. "
+    },
+    {
+    "lecture_id": "L10",
+    "section_id": "L10.S10",
+    "section_title": "Multidimensional density estimation",
+    "page_start": 22,
+    "page_end": 23,
+    "key_terms": ["multivariate Gaussian", "independence assumption", "dimensionality reduction", "PCA", "autoencoder"],
+    "summary": "Extends density estimation beyond 1D by discussing (1) independent per-dimension estimates, (2) multidimensional parametric models like Gaussian/MoG, and (3) projecting to lower dimensions (e.g., PCA or autoencoders) before estimating; ends with next-week topics. "
+    },
+    
+    
+    
+    {
+    "lecture_id": "L11",
+    "section_id": "L11.S1",
+    "section_title": "Robust Estimation Overview",
+    "page_start": 1,
+    "page_end": 2,
+    "key_terms": ["outliers", "robust estimation", "robust statistics", "outlier detection", "robust fitting", "RANSAC", "IRLS"],
+    "summary": "Introduces the lecture focus on handling outliers via robust statistics, detecting outliers, and robust fitting methods including reweighted least squares and RANSAC. "
+    },
+    {
+    "lecture_id": "L11",
+    "section_id": "L11.S2",
+    "section_title": "Moving Average and Outliers",
+    "page_start": 3,
+    "page_end": 6,
+    "key_terms": ["moving average", "windowed mean", "additive noise", "outliers", "signal smoothing", "noise model"],
+    "summary": "Shows moving average as a smoothing estimator that works well for zero-mean random noise but can fail badly when a small fraction of outliers pulls the mean away from the true signal."
+    },
+    {
+    "lecture_id": "L11",
+    "section_id": "L11.S3",
+    "section_title": "Median and Quantiles Robustness",
+    "page_start": 7,
+    "page_end": 9,
+    "key_terms": ["median", "moving median", "robustness", "breakdown point", "mean vs median", "outlier noise"],
+    "summary": "Motivates median as a robust alternative to mean and compares moving median vs moving mean under increasing outlier rates, demonstrating median’s stability under heavy-tailed corruption."
+    },
+    {
+    "lecture_id": "L11",
+    "section_id": "L11.S4",
+    "section_title": "Robust Min Max via Percentiles",
+    "page_start": 10,
+    "page_end": 13,
+    "key_terms": ["robust min", "robust max", "percentiles", "5th percentile", "95th percentile", "range estimation", "bias correction", "uniform assumption"],
+    "summary": "Replaces fragile min/max with percentile-based estimates to resist outliers, then discusses the systematic underestimation on clean data and shows a correction strategy assuming an underlying uniform distribution."
+    },
+    {
+    "lecture_id": "L11",
+    "section_id": "L11.S5",
+    "section_title": "Outlier Detection Techniques",
+    "page_start": 14,
+    "page_end": 19,
+    "key_terms": ["outlier detection", "GMM", "low probability", "PCA reconstruction error", "UMAP", "density-based detection", "kNN distance"],
+    "summary": "Frames outlier detection as identifying distractor points and surveys practical methods: probabilistic (low GMM likelihood), compressibility (high PCA reconstruction error), low-dimensional visualization (UMAP), and density-based criteria using neighborhoods or fixed radii."
+    },
+    {
+    "lecture_id": "L11",
+    "section_id": "L11.S6",
+    "section_title": "Least Squares Line Fitting Review",
+    "page_start": 20,
+    "page_end": 21,
+    "key_terms": ["least squares", "line fitting", "residuals", "normal equations", "A^T A", "sensitivity to outliers"],
+    "summary": "Sets up robust fitting by reviewing standard least-squares line fitting and its algebraic solution, emphasizing that squared residuals make the estimator highly sensitive to outliers."
+    },
+    {
+    "lecture_id": "L11",
+    "section_id": "L11.S7",
+    "section_title": "IRLS and M-estimation",
+    "page_start": 22,
+    "page_end": 24,
+    "key_terms": ["IRLS", "iteratively reweighted least squares", "M-estimation", "robust loss", "rho function", "weights", "scale sigma"],
+    "summary": "Introduces robust fitting via (1) IRLS, which repeatedly solves weighted least squares with weights based on residual size, and (2) M-estimation, which uses a robust loss that saturates for large residuals and iterates until convergence."
+    },
+    {
+    "lecture_id": "L11",
+    "section_id": "L11.S8",
+    "section_title": "RANSAC and Parameter Choices",
+    "page_start": 25,
+    "page_end": 35,
+    "key_terms": ["RANSAC", "inliers", "threshold delta", "iterations N", "sample size s", "outlier ratio", "confidence p", "conclusions"],
+    "summary": "Presents the RANSAC workflow for fitting models under many outliers, then explains how to set sample count, inlier threshold, and iteration budget from desired confidence and outlier rate, concluding with pros/cons, a demo link, recap points, and next steps."
+    },
+    
+    
+    
+    {
+    "lecture_id": "L12",
+    "section_id": "L12.S1",
+    "section_title": "Motivation and recap",
+    "page_start": 1,
+    "page_end": 3,
+    "key_terms": ["nearest neighbor", "naive Bayes", "logistic regression", "linear regression", "rule-based splits"],
+    "summary": "Introduces decision/regression trees and motivates them as an alternative to nearest-neighbor and linear models by learning human-like feature-splitting rules automatically. "
+    },
+    {
+    "lecture_id": "L12",
+    "section_id": "L12.S2",
+    "section_title": "Decision tree basics and examples",
+    "page_start": 4,
+    "page_end": 8,
+    "key_terms": ["decision trees", "internal node", "leaf node", "attribute test", "discrete inputs"],
+    "summary": "Defines decision trees as models that test attributes at internal nodes and output class assignments at leaves, illustrated with fruit classification and a discrete-attribute example. "
+    },
+    {
+    "lecture_id": "L12",
+    "section_id": "L12.S3",
+    "section_title": "Tree training and prediction",
+    "page_start": 9,
+    "page_end": 14,
+    "key_terms": ["recursive splitting", "mixed labels", "threshold", "branching", "tree traversal"],
+    "summary": "Gives the recursive training procedure (split while labels are mixed) and the prediction procedure (follow conditions down the tree, return the leaf label), with step-by-step split construction examples. "
+    },
+    {
+    "lecture_id": "L12",
+    "section_id": "L12.S4",
+    "section_title": "Choosing splits with entropy",
+    "page_start": 15,
+    "page_end": 19,
+    "key_terms": ["split selection", "uncertainty", "entropy", "bits interpretation", "coin flip"],
+    "summary": "Motivates split selection via uncertainty reduction, introducing entropy and interpreting it as expected bits/steps needed to identify an outcome, using coin-flip sequences as intuition. "
+    },
+    {
+    "lecture_id": "L12",
+    "section_id": "L12.S5",
+    "section_title": "Conditional entropy and information gain",
+    "page_start": 20,
+    "page_end": 26,
+    "key_terms": ["joint entropy", "conditional entropy", "chain rule", "information gain", "uncertainty reduction"],
+    "summary": "Extends entropy to joint and conditional settings and defines information gain as how much knowing a variable reduces uncertainty, summarizing key definitions and properties for decision-tree splitting. "
+    },
+    {
+    "lecture_id": "L12",
+    "section_id": "L12.S6",
+    "section_title": "Constructing trees with information gain",
+    "page_start": 27,
+    "page_end": 29,
+    "key_terms": ["information gain", "discrete split", "continuous threshold", "sorted values", "worked example"],
+    "summary": "Shows how to build a decision tree by computing information gain for candidate splits (including efficient thresholding for continuous features) and selecting the best split, followed by a worked answer explanation. "
+    },
+    {
+    "lecture_id": "L12",
+    "section_id": "L12.S7",
+    "section_title": "Regression trees",
+    "page_start": 30,
+    "page_end": 31,
+    "key_terms": ["regression tree", "sum squared error", "leaf mean", "conditional variance", "continuous prediction"],
+    "summary": "Introduces regression trees for predicting continuous values, choosing splits to minimize squared error and typically predicting the mean at each leaf; connects the objective to minimizing conditional variance. "
+    },
+    {
+    "lecture_id": "L12",
+    "section_id": "L12.S8",
+    "section_title": "Variants, comparison, and example",
+    "page_start": 32,
+    "page_end": 35,
+    "key_terms": ["Gini impurity", "early stopping", "axis-aligned splits", "decision tree vs 1-NN", "DecisionTreeRegressor"],
+    "summary": "Covers common variants (Gini, alternative split forms, early stopping), compares decision-tree boundaries to 1-NN and notes ensembles as the main strength, and provides a regression-tree temperature prediction example with sklearn code and metrics. "
+    },
+    {
+    "lecture_id": "L12",
+    "section_id": "L12.S9",
+    "section_title": "Summary and next topic",
+    "page_start": 36,
+    "page_end": 39,
+    "key_terms": ["tree assumptions", "model parameters", "when to use", "entropy", "information gain", "ensembles"],
+    "summary": "Summarizes decision/regression tree assumptions, parameters, and design knobs (growth limits, split criteria), highlights key takeaways about entropy and information gain, and previews ensembles/forests as the next topic. "
+    },
+    
+    
+    
+    {
+    "lecture_id": "L13",
+    "section_id": "L13.S1",
+    "section_title": "Lecture overview and agenda",
+    "page_start": 1,
+    "page_end": 2,
+    "key_terms": ["single models", "trees", "ensembles", "breast cancer detection", "pose estimation"],
+    "summary": "Sets context by reviewing prior single-model methods (nearest neighbor, logistic/linear regression, trees) and previews two applications: breast cancer classification and ensembles applied to pose estimation. "
+    },
+    {
+    "lecture_id": "L13",
+    "section_id": "L13.S2",
+    "section_title": "Breast cancer classification case study",
+    "page_start": 3,
+    "page_end": 5,
+    "key_terms": ["FNA", "Wolberg 1995", "feature measurement", "MSM-Tree", "cross validation", "held-out test"],
+    "summary": "Motivates computer-aided breast cancer diagnosis from fine needle aspirates, describes the dataset and engineered cell features, and summarizes a paper’s MSM-Tree approach with cross-validation and held-out test results. "
+    },
+    {
+    "lecture_id": "L13",
+    "section_id": "L13.S3",
+    "section_title": "Ensembles and bias-variance",
+    "page_start": 6,
+    "page_end": 9,
+    "key_terms": ["ensemble", "weak predictors", "variance reduction", "bias reduction", "bias-variance tradeoff", "noise"],
+    "summary": "Defines ensemble models as combining predictions, explains why averaging independent models reduces variance while sequential correction can reduce bias, and reviews the bias–variance–noise decomposition to motivate bagging vs boosting. "
+    },
+    {
+    "lecture_id": "L13",
+    "section_id": "L13.S4",
+    "section_title": "Bootstrap, bagging, random forests",
+    "page_start": 10,
+    "page_end": 13,
+    "key_terms": ["bootstrap", "sampling with replacement", "bagging", "random forests", "feature subsampling", "Breiman 2001"],
+    "summary": "Introduces bootstrap estimation, then bagging as voting/averaging over models trained on bootstrap samples to reduce variance, and presents random forests as bagged deep trees with random feature subsampling plus intuition for why averaging over diverse trees stabilizes predictions. "
+    },
+    {
+    "lecture_id": "L13",
+    "section_id": "L13.S5",
+    "section_title": "Boosting and AdaBoost",
+    "page_start": 14,
+    "page_end": 21,
+    "key_terms": ["weak learner", "strong learner", "boosting", "AdaBoost", "sample weights", "RealAdaBoost", "boosted trees"],
+    "summary": "Defines weak vs strong learners and explains boosting as combining weak models trained to focus on previous mistakes; then introduces AdaBoost via reweighting samples, works through what weighted samples mean, and connects to confidence-weighted boosting (RealAdaBoost) and boosted decision trees. "
+    },
+    {
+    "lecture_id": "L13",
+    "section_id": "L13.S6",
+    "section_title": "Ensemble comparisons and variants",
+    "page_start": 22,
+    "page_end": 26,
+    "key_terms": ["Caruana 2006", "high-dimensional data", "BST", "RF", "calibration", "overfitting", "cascades"],
+    "summary": "Compares methods empirically (boosted trees and random forests highlighted), explains why boosted trees and random forests can work for different bias/variance reasons, and briefly surveys other ensemble ideas like averaging diverse models and cascade classifiers. "
+    },
+    {
+    "lecture_id": "L13",
+    "section_id": "L13.S7",
+    "section_title": "Pose estimation with random forests",
+    "page_start": 27,
+    "page_end": 40,
+    "key_terms": ["Kinect depth", "part labeling", "randomized decision forests", "depth-offset features", "synthetic training data", "mean-shift", "joint estimation"],
+    "summary": "Details an end-to-end Kinect-style pipeline: depth sensing, segment body pixels, predict per-pixel body parts with random forests using simple depth-difference features and large (synthetic + mocap) training data, then estimate joints (e.g., via mean-shift) and show qualitative/quantitative results including accuracy vs training set size. "
+    },
+    {
+    "lecture_id": "L13",
+    "section_id": "L13.S8",
+    "section_title": "Takeaways and next topics",
+    "page_start": 41,
+    "page_end": 42,
+    "key_terms": ["reduce bias", "reduce variance", "boosted trees", "random forests", "summary", "SGD", "MLPs"],
+    "summary": "Summarizes that ensembles can improve accuracy and confidence by reducing bias and/or variance (boosted trees for bias, random forests for variance) and lists upcoming course items and next lectures (SGD, MLPs). "
+    },
+    
+    
+    
+    {
+    "lecture_id": "L14",
+    "section_id": "L14.S1",
+    "section_title": "Lecture Intro and Context",
+    "page_start": 1,
+    "page_end": 1,
+    "key_terms": ["optimization", "stochastic gradient descent", "SGD", "deep learning"],
+    "summary": "Introduces the lecture topic: optimization and stochastic gradient descent as core tools for training modern machine learning and deep learning models. "
+    },
+    {
+    "lecture_id": "L14",
+    "section_id": "L14.S2",
+    "section_title": "Exam Review and Common Misses",
+    "page_start": 2,
+    "page_end": 7,
+    "key_terms": ["exam statistics", "training-test split", "normalization", "hyperparameters", "SVM generalization", "grading policy"],
+    "summary": "Reviews Exam 1 statistics and highlights frequently missed conceptual questions (evaluation, normalization sensitivity, hyperparameters, SVM theory), then reminds students about grading rules and score calculation."
+    },
+    {
+    "lecture_id": "L14",
+    "section_id": "L14.S3",
+    "section_title": "Deep Learning Roadmap",
+    "page_start": 8,
+    "page_end": 11,
+    "key_terms": ["representations", "course roadmap", "optimization importance", "MLPs", "deep networks"],
+    "summary": "Positions SGD within the broader deep learning unit and contrasts earlier models (where optimizer choice mostly affects speed) with deep networks where initialization and optimization strategy strongly affect outcomes."
+    },
+    {
+    "lecture_id": "L14",
+    "section_id": "L14.S4",
+    "section_title": "Gradient Descent Basics",
+    "page_start": 12,
+    "page_end": 14,
+    "key_terms": ["gradient descent", "learning rate", "iterations", "derivative", "update rule"],
+    "summary": "Defines gradient descent with the standard iterative update and walks through a simple 1D example to show how gradients guide steps toward lower objective values."
+    },
+    {
+    "lecture_id": "L14",
+    "section_id": "L14.S5",
+    "section_title": "Optimization Challenges and Schedules",
+    "page_start": 15,
+    "page_end": 17,
+    "key_terms": ["saddle points", "local minima", "convexity", "learning rate schedule", "decay"],
+    "summary": "Discusses why non-convex objectives create saddle-point and local-minima challenges, then introduces learning-rate choice and schedules (constant, exponential decay, linear decay) as key practical design knobs."
+    },
+    {
+    "lecture_id": "L14",
+    "section_id": "L14.S6",
+    "section_title": "SVM Objective and Full-Batch GD",
+    "page_start": 18,
+    "page_end": 19,
+    "key_terms": ["SVM", "hinge loss", "margin", "regularization", "subgradient", "full-batch"],
+    "summary": "Sets up the primal SVM optimization objective with hinge loss and regularization, then shows why full-batch gradient descent is slow on large datasets since each step touches all training examples."
+    },
+    {
+    "lecture_id": "L14",
+    "section_id": "L14.S7",
+    "section_title": "Pegasos: SGD for SVM",
+    "page_start": 20,
+    "page_end": 23,
+    "key_terms": ["Pegasos", "SGD", "stochastic subgradient", "single-sample update", "mini-batch", "variance reduction"],
+    "summary": "Introduces Pegasos as a stochastic subgradient solver for SVMs, deriving updates from one sample (or a mini-batch) to obtain fast approximate progress while reducing gradient-estimate variance with batching."
+    },
+    {
+    "lecture_id": "L14",
+    "section_id": "L14.S8",
+    "section_title": "SGD Across Losses and Behavior",
+    "page_start": 24,
+    "page_end": 29,
+    "key_terms": ["SGD speed", "SDCA", "training time", "test error", "batch size", "sampling order", "mini-batch vs full-batch"],
+    "summary": "Compares SGD-style solvers empirically and conceptually (speed vs alternatives, effects of batch size and sampling procedure), and contrasts mini-batch SGD with full-batch descent in compute cost, stability, and ability to escape poor regions."
+    },
+    {
+    "lecture_id": "L14",
+    "section_id": "L14.S9",
+    "section_title": "Perceptron and SGD Updates",
+    "page_start": 30,
+    "page_end": 37,
+    "key_terms": ["perceptron", "linear classifier", "MSE loss", "logistic loss", "SGD training", "nonlinear need"],
+    "summary": "Introduces the perceptron as a thresholded linear classifier and derives SGD update rules under MSE and logistic losses, then emphasizes why purely linear models are often insufficient for complex data."
+    },
+    {
+    "lecture_id": "L14",
+    "section_id": "L14.S10",
+    "section_title": "Wrap-up and Next Lecture",
+    "page_start": 38,
+    "page_end": 40,
+    "key_terms": ["key takeaways", "negative gradient", "stochastic batches", "parallelization", "MLPs next"],
+    "summary": "Summarizes what to remember about gradient descent and SGD (batch-based gradient estimates, speed, parallelism) and previews the next topic: multilayer perceptrons."
+    },
+    
+    
+    
+    {
+    "lecture_id": "L15",
+    "section_id": "L15.S1",
+    "section_title": "Overview and learning goals",
+    "page_start": 1,
+    "page_end": 2,
+    "key_terms": ["MLP", "backpropagation", "perceptron recap", "SGD", "loss"],
+    "summary": "Introduces the lecture topic (MLPs and backprop) and outlines the plan: perceptron/SGD recap, MLP components (layers, activations, losses), and optimization with SGD plus backpropagation."
+    },
+    {
+    "lecture_id": "L15",
+    "section_id": "L15.S2",
+    "section_title": "Perceptron model and SGD",
+    "page_start": 3,
+    "page_end": 5,
+    "key_terms": ["perceptron", "linear classifier", "threshold", "gradient", "learning rate", "mini-batch"],
+    "summary": "Defines the perceptron as a thresholded linear prediction model and reviews training via gradient-based updates and SGD over batches with a learning-rate schedule."
+    },
+    {
+    "lecture_id": "L15",
+    "section_id": "L15.S3",
+    "section_title": "Why perceptrons fail",
+    "page_start": 6,
+    "page_end": 6,
+    "key_terms": ["linearity", "nonlinear decision boundary", "separability", "training error"],
+    "summary": "Motivates the need for non-linear predictors by showing cases where a linear perceptron cannot fit the data (or is not even close)."
+    },
+    {
+    "lecture_id": "L15",
+    "section_id": "L15.S4",
+    "section_title": "MLP structure and activations",
+    "page_start": 7,
+    "page_end": 12,
+    "key_terms": ["multi-layer perceptron", "hidden layers", "latent features", "fully connected", "ReLU", "sigmoid", "linear activation"],
+    "summary": "Introduces MLPs as stacked linear layers with non-linear activations, gives an MNIST MLP example, and explains common activations (linear, sigmoid with vanishing gradients, ReLU with sparse activations)."
+    },
+    {
+    "lecture_id": "L15",
+    "section_id": "L15.S5",
+    "section_title": "Depth, width, and expressivity",
+    "page_start": 13,
+    "page_end": 13,
+    "key_terms": ["universal approximation", "depth", "width", "representation power", "latent relationships", "TD-Gammon"],
+    "summary": "Discusses how hidden layers/nodes affect representational power and highlights an early application example (Backgammon) that demonstrated the practical power of multi-layer networks."
+    },
+    {
+    "lecture_id": "L15",
+    "section_id": "L15.S6",
+    "section_title": "Quiz checkpoint Q1–Q3",
+    "page_start": 14,
+    "page_end": 14,
+    "key_terms": ["quiz", "perceptron", "MLP", "activation", "SGD"],
+    "summary": "Checkpoint slide directing students to answer Q1–Q3 on perceptrons/MLPs and training basics."
+    },
+    {
+    "lecture_id": "L15",
+    "section_id": "L15.S7",
+    "section_title": "Backpropagation fundamentals",
+    "page_start": 15,
+    "page_end": 22,
+    "key_terms": ["backpropagation", "chain rule", "computation graph", "gradient descent", "dynamic programming", "ReLU derivative"],
+    "summary": "Explains training multi-layer networks with SGD and backprop, deriving gradients step-by-step as networks get deeper (adding hidden nodes and ReLU) and emphasizing shared computation via efficient gradient propagation."
+    },
+    {
+    "lecture_id": "L15",
+    "section_id": "L15.S8",
+    "section_title": "Worked backprop example",
+    "page_start": 23,
+    "page_end": 26,
+    "key_terms": ["gradient paths", "shared subexpressions", "squared error", "manual derivation", "practice"],
+    "summary": "Provides a larger worked example to fill in gradient terms under linear layers, reinforcing that backprop reuses shared parts of the gradient computation; includes a Q4 checkpoint and an optional explainer video."
+    },
+    {
+    "lecture_id": "L15",
+    "section_id": "L15.S9",
+    "section_title": "Optimization, demos, and Fourier features",
+    "page_start": 27,
+    "page_end": 32,
+    "key_terms": ["expressivity vs optimization", "non-convex", "bias-variance", "SGD loop", "vanishing gradients", "Fourier features", "NeRF", "positional encoding"],
+    "summary": "Summarizes benefits/costs of MLPs (more expressivity but harder non-convex optimization and higher variance), outlines the practical SGD training loop, and shows demos plus the idea that better input encodings (Fourier/positional features) can simplify learning."
+    },
+    {
+    "lecture_id": "L15",
+    "section_id": "L15.S10",
+    "section_title": "Homework and next lectures",
+    "page_start": 33,
+    "page_end": 36,
+    "key_terms": ["HW4", "MLP on MNIST", "tree regressors", "what to remember", "CNN", "deep optimization"],
+    "summary": "Assigns HW4 (tree model complexity and MLP tasks), lists key takeaways about MLPs/backprop and vanishing gradients, and previews upcoming lectures on CNNs and deep-network optimization improvements."
+    },
+    
+    
+    
+    {
+    "lecture_id": "L16",
+    "section_id": "L16.S1",
+    "section_title": "Agenda and deep learning history",
+    "page_start": 1,
+    "page_end": 3,
+    "key_terms": ["deep learning history", "perceptron", "SGD", "SVM era", "ImageNet 2012"],
+    "summary": "Introduces the lecture agenda and gives a brief timeline of deep learning from the perceptron through the 2012 ImageNet breakthrough. "
+    },
+    {
+    "lecture_id": "L16",
+    "section_id": "L16.S2",
+    "section_title": "Perceptron and compositionality",
+    "page_start": 4,
+    "page_end": 6,
+    "key_terms": ["perceptron", "w·x + b", "MLP", "fully connected layers", "compositional structure"],
+    "summary": "Reviews the perceptron as the first neural network, then motivates why treating an image as a flat vector with fully connected layers ignores 2D compositional structure. "
+    },
+    {
+    "lecture_id": "L16",
+    "section_id": "L16.S3",
+    "section_title": "CNN fundamentals and operations",
+    "page_start": 7,
+    "page_end": 16,
+    "key_terms": ["local patterns", "convolution", "filters", "feature maps", "ReLU", "pooling", "end-to-end training"],
+    "summary": "Builds CNN intuition from local patterns and linear filtering, then explains convolutional layers, multiple learned filters producing feature maps, nonlinearity and pooling, and end-to-end feature+classifier learning. "
+    },
+    {
+    "lecture_id": "L16",
+    "section_id": "L16.S4",
+    "section_title": "LeNet and CNN definition",
+    "page_start": 17,
+    "page_end": 19,
+    "key_terms": ["LeNet-5", "MNIST", "average pooling", "tanh/sigmoid", "CNN definition", "translation invariance"],
+    "summary": "Presents LeNet-5 as an early successful CNN for digit recognition, then summarizes what a CNN is and notes extensions like 1D/3D CNNs (with an in-lecture question prompt). "
+    },
+    {
+    "lecture_id": "L16",
+    "section_id": "L16.S5",
+    "section_title": "ImageNet and AlexNet breakthrough",
+    "page_start": 20,
+    "page_end": 25,
+    "key_terms": ["ImageNet", "ILSVRC", "AlexNet", "GPU training", "dropout", "ReLU", "scale"],
+    "summary": "Explains the shift enabled by large-scale labeled data (ImageNet/ILSVRC) and the 2012 AlexNet win, highlighting key ingredients: ReLU, more data/bigger models, and GPU computation. "
+    },
+    {
+    "lecture_id": "L16",
+    "section_id": "L16.S6",
+    "section_title": "Optimization issues and ResNet idea",
+    "page_start": 26,
+    "page_end": 33,
+    "key_terms": ["sigmoid vs ReLU", "vanishing gradients", "GoogLeNet", "training error", "residual connections", "bottleneck"],
+    "summary": "Contrasts sigmoid vs ReLU for gradient flow, discusses why very deep nets were hard to optimize, then introduces ResNet residual/skip connections and bottleneck modules as a practical solution for going deeper. "
+    },
+    {
+    "lecture_id": "L16",
+    "section_id": "L16.S7",
+    "section_title": "ResNet code and BatchNorm",
+    "page_start": 34,
+    "page_end": 38,
+    "key_terms": ["ResBlock", "ResNet-18", "PyTorch module", "BatchNorm", "internal covariate shift", "architectures"],
+    "summary": "Gives example PyTorch code for residual blocks and a ResNet-18-style network, introduces Batch Normalization for stabilizing/speeding training, and shows ResNet architecture scaling/results (with Q2–3 prompt). "
+    },
+    {
+    "lecture_id": "L16",
+    "section_id": "L16.S8",
+    "section_title": "SGD enhancements and optimizers",
+    "page_start": 39,
+    "page_end": 45,
+    "key_terms": ["SGD", "momentum", "AdaGrad", "RMSProp", "Adam", "AdamW", "learning rate"],
+    "summary": "Reviews practical improvements to SGD—momentum, AdaGrad, RMSProp, Adam—and concludes with guidance on when AdamW vs SGD+momentum are commonly used (plus Q4 prompt). "
+    },
+    {
+    "lecture_id": "L16",
+    "section_id": "L16.S9",
+    "section_title": "Takeaways and next lecture",
+    "page_start": 46,
+    "page_end": 47,
+    "key_terms": ["deep learning gains", "ReLU", "skip connections", "optimizers", "PyTorch training", "fine-tuning"],
+    "summary": "Summarizes the key ingredients behind modern deep learning performance (capacity, data, optimization via ReLU/skip connections and strong optimizers) and previews next lecture topics on defining/training networks in PyTorch and adapting to new tasks. "
+    },
+    
+    
+    
+    {
+    "lecture_id": "L17",
+    "section_id": "L17.S1",
+    "section_title": "Lecture Overview",
+    "page_start": 1,
+    "page_end": 2,
+    "key_terms": ["deep learning", "optimization", "PyTorch", "fine-tuning", "linear probe", "Mask R-CNN"],
+    "summary": "Introduces the lecture goals: training a deep network in PyTorch, adapting pretrained networks (linear probe and fine-tuning), and understanding the Mask R-CNN recognition system. "
+    },
+    {
+    "lecture_id": "L17",
+    "section_id": "L17.S2",
+    "section_title": "Training Pipeline in PyTorch",
+    "page_start": 3,
+    "page_end": 6,
+    "key_terms": ["CNN", "model definition", "epochs", "learning rate", "optimizer", "loss function", "DataLoader", "training loop"],
+    "summary": "Walks through the practical steps for training a deep network: define the CNN model, set training parameters (epochs, learning rate schedule, optimizer, loss, loaders), and implement a training loop that updates weights and tracks loss."
+    },
+    {
+    "lecture_id": "L17",
+    "section_id": "L17.S3",
+    "section_title": "Data Augmentation and Training Tips",
+    "page_start": 7,
+    "page_end": 10,
+    "key_terms": ["data augmentation", "random crop", "flip", "color jitter", "geometric distortion", "transforms", "training recipe", "hyperparameters"],
+    "summary": "Introduces data augmentation as a way to simulate more training data and improve generalization, then shows how to implement augmentations in PyTorch transforms and points to practical training “recipes” for hyperparameter selection."
+    },
+    {
+    "lecture_id": "L17",
+    "section_id": "L17.S4",
+    "section_title": "Transfer Learning Motivation",
+    "page_start": 11,
+    "page_end": 12,
+    "key_terms": ["pretrained model", "ImageNet", "compute", "data scarcity", "encoder", "decoder", "transfer learning"],
+    "summary": "Motivates adapting pretrained networks when data/compute are limited, framing models as an encoder (feature extractor) plus a decoder (task head) that can be replaced for new tasks."
+    },
+    {
+    "lecture_id": "L17",
+    "section_id": "L17.S5",
+    "section_title": "Linear Probe Feature Extraction",
+    "page_start": 13,
+    "page_end": 15,
+    "key_terms": ["linear probe", "feature extraction", "frozen encoder", "new classifier", "logistic regression", "SVM", "off-the-shelf features"],
+    "summary": "Explains linear probing: keep the pretrained encoder fixed and train only a new linear decoder (or train a separate linear model on extracted features), emphasizing that pretrained CNN features can be strong baselines."
+    },
+    {
+    "lecture_id": "L17",
+    "section_id": "L17.S6",
+    "section_title": "Fine-tuning and Practical Tricks",
+    "page_start": 16,
+    "page_end": 18,
+    "key_terms": ["fine-tuning", "small learning rate", "warm start", "freeze then unfreeze", "layerwise LR", "stability"],
+    "summary": "Covers fine-tuning by initializing from pretrained weights, replacing the last layer, and training end-to-end with a much smaller learning rate; discusses warm-start strategies like freezing early layers initially and optionally using lower learning rates for earlier layers."
+    },
+    {
+    "lecture_id": "L17",
+    "section_id": "L17.S7",
+    "section_title": "When to Probe or Fine-tune",
+    "page_start": 19,
+    "page_end": 20,
+    "key_terms": ["learning curves", "dataset size", "train from scratch", "transfer advantage", "sample efficiency"],
+    "summary": "Uses historical detection gains and learning-curve comparisons to explain when each strategy tends to win: linear probe for very little data, fine-tuning for moderate data, and either fine-tuning or training from scratch when data are abundant."
+    },
+    {
+    "lecture_id": "L17",
+    "section_id": "L17.S8",
+    "section_title": "Object Detection System Evolution",
+    "page_start": 21,
+    "page_end": 24,
+    "key_terms": ["object detection", "sliding window", "region proposals", "HOG", "R-CNN", "Fast R-CNN", "ROI pooling"],
+    "summary": "Introduces the standard detection pipeline template (propose regions, extract features, classify, post-process) and then explains R-CNN and Fast R-CNN, emphasizing the move to reusing CNN feature maps and ROI pooling for large speedups."
+    },
+    {
+    "lecture_id": "L17",
+    "section_id": "L17.S9",
+    "section_title": "Faster and Mask R-CNN",
+    "page_start": 25,
+    "page_end": 29,
+    "key_terms": ["Faster R-CNN", "RPN", "anchors", "Mask R-CNN", "instance segmentation", "keypoints", "COCO", "AP"],
+    "summary": "Describes Faster R-CNN’s region proposal network (anchors/objectness + box refinement) and extends to Mask R-CNN, which adds aligned ROI feature sampling and outputs per-instance masks and keypoints, illustrated with detection/segmentation examples."
+    },
+    {
+    "lecture_id": "L17",
+    "section_id": "L17.S10",
+    "section_title": "U-Net for Segmentation",
+    "page_start": 30,
+    "page_end": 30,
+    "key_terms": ["U-Net", "encoder-decoder", "skip connections", "upsampling", "pixelwise prediction", "biomedical segmentation"],
+    "summary": "Introduces U-Net as an encoder–decoder architecture with skip connections between mirrored layers, commonly used for per-pixel prediction tasks like segmentation and image generation."
+    },
+    {
+    "lecture_id": "L17",
+    "section_id": "L17.S11",
+    "section_title": "What CNNs Learn",
+    "page_start": 31,
+    "page_end": 36,
+    "key_terms": ["feature visualization", "activations", "receptive field", "deconvolution", "Zeiler Fergus", "layer features"],
+    "summary": "Explores interpretability by mapping feature-map activations back to input pixel space, showing how early layers capture simple patterns and deeper layers respond to more complex structures via visualization examples."
+    },
+    {
+    "lecture_id": "L17",
+    "section_id": "L17.S12",
+    "section_title": "Key Takeaways",
+    "page_start": 37,
+    "page_end": 37,
+    "key_terms": ["ImageNet backbones", "pretraining", "Mask R-CNN outputs", "U-Net pattern", "skip connections"],
+    "summary": "Summarizes the main points: ImageNet-pretrained models serve as backbones for new vision tasks; Mask R-CNN predicts boxes, regions, and keypoints from sampled feature patches; and many segmentation/generation methods follow the U-Net downsample–upsample with skip connections pattern. "
+    },
+    
+    
+    
+    {
+    "lecture_id": "L18",
+    "section_id": "L18.S1",
+    "section_title": "Intro and agenda",
+    "page_start": 1,
+    "page_end": 3,
+    "key_terms": ["word representations", "transformers", "byte pair encoding", "WordPiece", "Word2Vec", "attention"],
+    "summary": "Introduces the lecture topic (word representations and transformers) and outlines the roadmap: tokenizing text into integers (BPE/WordPiece), learning continuous token vectors (Word2Vec), and attention/transformers. "
+    },
+    {
+    "lecture_id": "L18",
+    "section_id": "L18.S2",
+    "section_title": "Why text needs representations",
+    "page_start": 4,
+    "page_end": 10,
+    "key_terms": ["polysemy", "context", "semantic similarity", "token meaning", "surrounding words"],
+    "summary": "Motivates that text meaning is not “already in the words”: the same string can mean different things, different strings can mean similar things, and meaning depends on context and associations. "
+    },
+    {
+    "lecture_id": "L18",
+    "section_id": "L18.S3",
+    "section_title": "Tokenization options overview",
+    "page_start": 11,
+    "page_end": 15,
+    "key_terms": ["token", "integer tokens", "vector tokens", "word tokenization", "character tokenization", "subword tokenization", "UNK"],
+    "summary": "Defines tokens and contrasts word/character/subword integer tokenizations, including vocabulary size, completeness, and when similarity over tokens is meaningful (vectors) versus arbitrary (integers). "
+    },
+    {
+    "lecture_id": "L18",
+    "section_id": "L18.S4",
+    "section_title": "BPE and WordPiece tokenizers",
+    "page_start": 16,
+    "page_end": 18,
+    "key_terms": ["byte pair encoding", "BPE merges", "WordPiece", "merge frequencies", "subword vocabulary"],
+    "summary": "Explains subword tokenization via iterative merges: BPE merges most frequent adjacent token pairs until a budget is reached, and WordPiece follows a similar merge-based procedure for building a useful subword vocabulary. "
+    },
+    {
+    "lecture_id": "L18",
+    "section_id": "L18.S5",
+    "section_title": "Practice: subword merges",
+    "page_start": 19,
+    "page_end": 19,
+    "key_terms": ["merge step", "pair counts", "token replacement", "practice"],
+    "summary": "Hands-on exercise applying the merge algorithm to a short sentence to reinforce how pair-frequency merges produce subword tokens. "
+    },
+    {
+    "lecture_id": "L18",
+    "section_id": "L18.S6",
+    "section_title": "Word2Vec and embeddings",
+    "page_start": 20,
+    "page_end": 23,
+    "key_terms": ["Word2Vec", "CBOW", "skip-gram", "embeddings", "distributional hypothesis", "vector arithmetic"],
+    "summary": "Introduces learning continuous word vectors from context with Word2Vec (CBOW and Skip-Gram), and shows how embeddings capture relationships and analogies (e.g., vector arithmetic like capital-country). "
+    },
+    {
+    "lecture_id": "L18",
+    "section_id": "L18.S7",
+    "section_title": "Quiz checkpoint Q1–Q3",
+    "page_start": 24,
+    "page_end": 24,
+    "key_terms": ["quiz", "tokenization", "Word2Vec", "embeddings"],
+    "summary": "Checkpoint slide for questions Q1–Q3 covering tokenization and word vector concepts. "
+    },
+    {
+    "lecture_id": "L18",
+    "section_id": "L18.S8",
+    "section_title": "Attention mechanism basics",
+    "page_start": 25,
+    "page_end": 27,
+    "key_terms": ["attention", "key-value", "query", "weighted average", "similarity function", "normalization"],
+    "summary": "Defines attention as producing an output by averaging values weighted by key–query similarity (normalized to sum to 1), and works through a simple numeric example to show how the weighting behaves. "
+    },
+    {
+    "lecture_id": "L18",
+    "section_id": "L18.S9",
+    "section_title": "Cross- and self-attention",
+    "page_start": 28,
+    "page_end": 33,
+    "key_terms": ["cross-attention", "self-attention", "QKV projections", "softmax(QK^T/sqrt(d))V", "aggregation"],
+    "summary": "Builds cross-attention and self-attention in matrix form using learned Q/K/V projections, clarifying how tokens acquire information via weighted aggregation; contrasts cross-attention (separate key/value pool) with self-attention (tokens attend to each other). "
+    },
+    {
+    "lecture_id": "L18",
+    "section_id": "L18.S10",
+    "section_title": "Transformers and applications",
+    "page_start": 34,
+    "page_end": 48,
+    "key_terms": ["transformer", "multi-head attention", "positional encoding", "transformer block", "residual", "layer norm", "GPT", "translation", "BLEU"],
+    "summary": "Introduces the Transformer with scaled dot-product attention and multi-head attention, explains transformer blocks (attention + per-token MLP with residuals/layer norm) and positional encodings, then summarizes a transformer language model pipeline and shows translation/attention visualizations and results. "
+    },
+    
+    
+    
+    {
+    "lecture_id": "L19",
+    "section_id": "L19.S1",
+    "section_title": "Self-attention and transformer blocks",
+    "page_start": 1,
+    "page_end": 4,
+    "key_terms": ["self-attention", "query/key/value", "multi-head attention", "residual", "layer norm", "positional encoding"],
+    "summary": "Introduces transformers as general token processors and explains self-attention at a high level (Q/K/V, similarity-weighted value mixing), then motivates positional encodings to inject order/position information. "
+    },
+    {
+    "lecture_id": "L19",
+    "section_id": "L19.S2",
+    "section_title": "Recap and lecture roadmap",
+    "page_start": 5,
+    "page_end": 7,
+    "key_terms": ["byte-pair encoding", "token embeddings", "attention as clustering", "transformer overview", "lecture outline"],
+    "summary": "Recaps tokenization and learned embeddings, frames attention as a general mechanism for integrating information, and lays out the day’s topics across language transformers, BERT, ViT, CNN-vs-transformer, and Unified-IO. "
+    },
+    {
+    "lecture_id": "L19",
+    "section_id": "L19.S3",
+    "section_title": "Seq2seq transformer for translation",
+    "page_start": 8,
+    "page_end": 10,
+    "key_terms": ["encoder-decoder", "cross-attention", "EOS", "WordPiece", "Adam schedule", "label smoothing", "BLEU"],
+    "summary": "Presents the full encoder–decoder language transformer for machine translation, including training setup details and representative translation results (BLEU and training cost comparisons). "
+    },
+    {
+    "lecture_id": "L19",
+    "section_id": "L19.S4",
+    "section_title": "BERT motivation and overview",
+    "page_start": 11,
+    "page_end": 14,
+    "key_terms": ["BERT", "large language model", "encoder-only", "pre-training", "fine-tuning", "CLS", "SEP", "WordPiece"],
+    "summary": "Introduces BERT and why it matters, then summarizes its encoder-only architecture, tokenization, special tokens, and the high-level pretrain-then-finetune recipe. "
+    },
+    {
+    "lecture_id": "L19",
+    "section_id": "L19.S5",
+    "section_title": "Encoder-only vs decoder-only",
+    "page_start": 15,
+    "page_end": 15,
+    "key_terms": ["encoder-only", "decoder-only", "bidirectional attention", "causal masking", "next-token prediction"],
+    "summary": "Contrasts encoder-only transformers (bidirectional attention, e.g., BERT) with decoder-only transformers (causal attention, next-token prediction, e.g., GPT-style models). "
+    },
+    {
+    "lecture_id": "L19",
+    "section_id": "L19.S6",
+    "section_title": "BERT pretraining and results",
+    "page_start": 16,
+    "page_end": 20,
+    "key_terms": ["masked language modeling", "MLM", "next sentence prediction", "NSP", "BooksCorpus", "Wikipedia", "GLUE", "SQuAD"],
+    "summary": "Details BERT’s pretraining objectives (MLM and NSP), the pretraining/fine-tuning workflow and datasets, and summarizes benchmark results plus key takeaways about masked pretraining. "
+    },
+    {
+    "lecture_id": "L19",
+    "section_id": "L19.S7",
+    "section_title": "Vision Transformer fundamentals",
+    "page_start": 21,
+    "page_end": 26,
+    "key_terms": ["ViT", "patch embedding", "positional encoding", "CLS token", "pretraining", "attention visualization", "patch interactions"],
+    "summary": "Introduces ViT by converting images into patch tokens, adding positional embeddings and a CLS token, and applying standard transformer encoders; includes empirical comparisons and visualizations showing information mixing across distant patches. "
+    },
+    {
+    "lecture_id": "L19",
+    "section_id": "L19.S8",
+    "section_title": "CNNs vs transformers",
+    "page_start": 27,
+    "page_end": 28,
+    "key_terms": ["inductive bias", "receptive field", "positional embeddings", "token processing", "training speed", "hybrid models"],
+    "summary": "Compares CNNs and transformers in vision: locality bias vs global patch mixing, how position is represented, performance/training-speed tradeoffs, and the possibility of hybrid CNN+transformer designs. "
+    },
+    {
+    "lecture_id": "L19",
+    "section_id": "L19.S9",
+    "section_title": "Unified-IO and wrap-up",
+    "page_start": 29,
+    "page_end": 35,
+    "key_terms": ["Unified-IO", "sequence-to-sequence", "multimodal", "masked completion", "multitask training", "vision-language tasks", "foundation models", "CLIP"],
+    "summary": "Presents Unified-IO as a multimodal seq2seq transformer trained with masked text/image completion and multitask supervision across many datasets, shows breadth of supported tasks and results, then concludes with reminders and previews foundation models (e.g., CLIP and GPT line of work). "
+    },
+    
+    
+    
+    {
+    "lecture_id": "L20",
+    "section_id": "L20.S1",
+    "section_title": "Transformers Recap and Goals",
+    "page_start": 1,
+    "page_end": 3,
+    "key_terms": ["transformers", "foundation models", "zero-shot", "linear probe", "fine-tuning", "CLIP", "GPT"],
+    "summary": "Recaps transformer models and defines foundation models, then frames key questions (training setup and how to apply models via zero-shot, probing, or fine-tuning) and previews CLIP and GPT as zero-shot-capable examples. "
+    },
+    {
+    "lecture_id": "L20",
+    "section_id": "L20.S2",
+    "section_title": "CLIP Idea: Text as Classifier",
+    "page_start": 4,
+    "page_end": 5,
+    "key_terms": ["CLIP", "text encoder", "natural language supervision", "image-text pairs", "transformer"],
+    "summary": "Introduces CLIP and its first key idea: using a text encoder to represent class descriptions so the model can classify images by matching them to caption embeddings learned from natural language supervision."
+    },
+    {
+    "lecture_id": "L20",
+    "section_id": "L20.S3",
+    "section_title": "CLIP Contrastive Training Objective",
+    "page_start": 6,
+    "page_end": 8,
+    "key_terms": ["contrastive learning", "cross-entropy", "batch size", "cosine similarity", "temperature", "training cost"],
+    "summary": "Explains CLIP’s contrastive objective over large batches (image-text matching across all pairs in a batch), including the core similarity/logits computation, and notes the large-scale compute requirements for training."
+    },
+    {
+    "lecture_id": "L20",
+    "section_id": "L20.S4",
+    "section_title": "CLIP Zero-Shot and Adaptation",
+    "page_start": 9,
+    "page_end": 10,
+    "key_terms": ["zero-shot classification", "prompted labels", "label-to-caption", "linear probe", "KNN", "fine-tuning"],
+    "summary": "Shows how CLIP performs zero-shot classification by converting labels into text prompts and choosing the closest text embedding, and summarizes four adaptation options: zero-shot, linear probe, nearest-neighbor on features, and fine-tuning."
+    },
+    {
+    "lecture_id": "L20",
+    "section_id": "L20.S5",
+    "section_title": "CLIP Results and Uses",
+    "page_start": 11,
+    "page_end": 16,
+    "key_terms": ["zero-shot performance", "few-shot", "scaling", "compute vs error", "DALL-E", "Stable Diffusion", "vision-language"],
+    "summary": "Presents qualitative and quantitative evidence that CLIP can be competitive in low-data regimes, discusses scaling trends, and notes CLIP’s role as an image encoder inside many vision-language and generative systems."
+    },
+    {
+    "lecture_id": "L20",
+    "section_id": "L20.S6",
+    "section_title": "GPT-1: Generative Pretraining",
+    "page_start": 17,
+    "page_end": 18,
+    "key_terms": ["GPT-1", "language modeling", "next-token prediction", "BooksCorpus", "fine-tuning", "transformer decoder"],
+    "summary": "Introduces GPT-1 as generative pretraining for language: maximize likelihood by predicting each token from prior context, then fine-tune for downstream tasks while retaining the generative objective."
+    },
+    {
+    "lecture_id": "L20",
+    "section_id": "L20.S7",
+    "section_title": "GPT-2: Data, Training, Zero-Shot",
+    "page_start": 19,
+    "page_end": 26,
+    "key_terms": ["GPT-2", "WebText", "Reddit links", "sequence-to-sequence framing", "perplexity", "zero-shot", "scaling"],
+    "summary": "Covers GPT-2’s motivation as a general-purpose language model, its WebText data collection and training setup, and its zero-shot evaluation results (including perplexity and task variability) alongside scaling-based improvements."
+    },
+    {
+    "lecture_id": "L20",
+    "section_id": "L20.S8",
+    "section_title": "GPT-3: Scale and In-Context Learning",
+    "page_start": 27,
+    "page_end": 37,
+    "key_terms": ["GPT-3", "parameter scale", "training mix", "compute cost", "few-shot", "in-context learning", "emergent behavior"],
+    "summary": "Introduces GPT-3 model scaling and training data mix, highlights the high compute cost, and explains few-shot in-context learning where examples in the prompt guide behavior without weight updates, with performance scaling trends across tasks."
+    },
+    {
+    "lecture_id": "L20",
+    "section_id": "L20.S9",
+    "section_title": "From GPT-3 to ChatGPT",
+    "page_start": 38,
+    "page_end": 40,
+    "key_terms": ["RLHF", "preference data", "reward model", "alignment", "prompting", "quiz"],
+    "summary": "Connects GPT-3-style pretraining to ChatGPT via reinforcement learning from human feedback (preference-based tuning) and includes a short quiz/check-in on the lecture material."
+    },
+    {
+    "lecture_id": "L20",
+    "section_id": "L20.S10",
+    "section_title": "Scaling Laws and Limits",
+    "page_start": 41,
+    "page_end": 54,
+    "key_terms": ["scaling laws", "power laws", "compute-data-parameters", "architecture sensitivity", "reasoning limits", "chain-of-thought", "tools", "best-of-n"],
+    "summary": "Introduces empirical scaling laws for predicting loss/performance from compute, data, and parameters, discusses architectural sensitivity and practical limits, then highlights that reasoning tasks may not improve by scale alone and motivates chain-of-thought prompting, tool use, and parallel sampling strategies."
+    },
+    {
+    "lecture_id": "L20",
+    "section_id": "L20.S11",
+    "section_title": "Key Takeaways and Next Topics",
+    "page_start": 55,
+    "page_end": 55,
+    "key_terms": ["what to remember", "fine-tuning", "zero-shot", "CLIP summary", "GPT summary", "upcoming"],
+    "summary": "Summarizes how foundation models are trained and applied (fine-tuning vs zero-shot), and reiterates the central lessons: CLIP learns image-text matching for strong zero-shot classification/encoding, and GPT learns next-token prediction for flexible zero-/few-shot language performance."
+    },
+    
+    
+    
+    {
+    "lecture_id": "L21",
+    "section_id": "L21.S1",
+    "section_title": "AI impacts and questions",
+    "page_start": 1,
+    "page_end": 3,
+    "key_terms": ["AI impacts", "ethics", "regulation", "responsibility", "data ownership", "model cards"],
+    "summary": "Introduces the lecture goals: survey AI’s broad impacts and frame core ethical questions (environment, economy/workforce, regulation, responsibility, data ownership) and tools like model cards. "
+    },
+    {
+    "lecture_id": "L21",
+    "section_id": "L21.S2",
+    "section_title": "How to think about impact",
+    "page_start": 4,
+    "page_end": 6,
+    "key_terms": ["stakeholders", "who benefits", "who is harmed", "access", "exclusion", "impact analysis"],
+    "summary": "Defines impact analysis through stakeholder questions (who gains, who is excluded) and uses an electric-car case study to highlight cross-cutting effects across supply chains, geopolitics, and workers. "
+    },
+    {
+    "lecture_id": "L21",
+    "section_id": "L21.S3",
+    "section_title": "Environmental impacts of AI",
+    "page_start": 7,
+    "page_end": 11,
+    "key_terms": ["carbon footprint", "energy consumption", "data centers", "training cost", "inference cost", "emissions estimation"],
+    "summary": "Discusses AI’s environmental footprint using examples of large-model training and data-center energy use, and points to methods for estimating and reducing model emissions; includes a discussion prompt on whether new LLMs are ethical given power costs. "
+    },
+    {
+    "lecture_id": "L21",
+    "section_id": "L21.S4",
+    "section_title": "Economic and workforce impact",
+    "page_start": 12,
+    "page_end": 20,
+    "key_terms": ["productivity", "GDP growth", "labor displacement", "policy", "industrial revolution", "Engels’ Pause"],
+    "summary": "Covers projected macroeconomic gains from AI alongside workforce disruption, emphasizing that benefits may lag and require policy (historical parallels: industrial revolution, working hours, life expectancy, wage recovery). "
+    },
+    {
+    "lecture_id": "L21",
+    "section_id": "L21.S5",
+    "section_title": "Responsibility for AI harms",
+    "page_start": 21,
+    "page_end": 24,
+    "key_terms": ["responsibility", "control", "knowledge", "developers", "deployment", "autonomous vehicles"],
+    "summary": "Examines who is responsible when AI causes harm, distinguishing roles of developers, management, and users, and arguing responsibility depends on control and knowledge; includes a self-driving crash case and a discussion question. "
+    },
+    {
+    "lecture_id": "L21",
+    "section_id": "L21.S6",
+    "section_title": "Misinformation and accountability",
+    "page_start": 25,
+    "page_end": 26,
+    "key_terms": ["misinformation", "disinformation", "chatbots", "accountability", "AI text detection", "false positives"],
+    "summary": "Discusses responsibility when generative models are used for disinformation, including limits of AI-written-text detection and prompts for assigning accountability across actors. "
+    },
+    {
+    "lecture_id": "L21",
+    "section_id": "L21.S7",
+    "section_title": "Data ownership and scraping",
+    "page_start": 27,
+    "page_end": 31,
+    "key_terms": ["data ownership", "consent", "web scraping", "copyright", "privacy", "limits"],
+    "summary": "Frames who ‘owns’ data in AI systems and raises concerns about large-scale data harvesting without consent, then prompts discussion on appropriate limits for model scraping and training data collection. "
+    },
+    {
+    "lecture_id": "L21",
+    "section_id": "L21.S8",
+    "section_title": "Model cards and reporting tools",
+    "page_start": 32,
+    "page_end": 36,
+    "key_terms": ["model cards", "model reporting", "documentation", "intended use", "evaluation", "Hugging Face"],
+    "summary": "Introduces model cards as a standardized documentation tool for reporting model details, intended use, evaluation data, and risks, and points to common tooling/ecosystems (e.g., Hugging Face model cards). "
+    },
+    {
+    "lecture_id": "L21",
+    "section_id": "L21.S9",
+    "section_title": "Key takeaways and next topic",
+    "page_start": 37,
+    "page_end": 38,
+    "key_terms": ["who benefits", "who is harmed", "responsible AI", "datasheets", "emissions calculators", "bias and fairness"],
+    "summary": "Summarizes ethical responsibilities for ML engineers (benefits vs harms, responsibility, ownership) and encourages using emerging tools like model cards/datasheets/emissions calculators; previews the next lecture on bias and fairness. "
+    },
+    
+    
+    
+    {
+    "lecture_id": "L22",
+    "section_id": "L22.S1",
+    "section_title": "Bias definitions and motivation",
+    "page_start": 1,
+    "page_end": 6,
+    "key_terms": ["bias types", "data bias", "algorithmic bias", "cognitive bias", "deployment mismatch", "harm cases"],
+    "summary": "Defines multiple meanings of “bias” (ML/statistics/data/cognitive/algorithmic) and motivates why it matters via real-world harms (e.g., false arrest from biased face recognition) and human over-trust in algorithmic outputs. "
+    },
+    {
+    "lecture_id": "L22",
+    "section_id": "L22.S2",
+    "section_title": "Prototype theory and perception",
+    "page_start": 7,
+    "page_end": 21,
+    "key_terms": ["prototype theory", "basic level categories", "exemplars", "annotation choices", "language descriptions"],
+    "summary": "Uses the “what do you see?” banana examples to show how descriptions depend on prototypical assumptions, then introduces prototype theory (basic-level categories, exemplars) to connect human perception/language to downstream dataset labels. "
+    },
+    {
+    "lecture_id": "L22",
+    "section_id": "L22.S3",
+    "section_title": "Implicit bias: doctor riddle",
+    "page_start": 22,
+    "page_end": 26,
+    "key_terms": ["implicit bias", "gender stereotypes", "framing", "default assumptions", "measurement study"],
+    "summary": "Presents the classic surgeon/doctor riddle to illustrate implicit gender bias in human interpretation and summarizes evidence that many people overlook the possibility of a female doctor. "
+    },
+    {
+    "lecture_id": "L22",
+    "section_id": "L22.S4",
+    "section_title": "Human reporting and cognitive biases",
+    "page_start": 27,
+    "page_end": 36,
+    "key_terms": ["reporting bias", "web text frequency", "selection bias", "confirmation bias", "correlation vs causation", "automation bias"],
+    "summary": "Explains human reporting bias (what people write is not real-world frequency) and catalogs common cognitive/interpretation biases that can shape data and decisions, motivating why ML trained on human-produced corpora inherits distortions. "
+    },
+    {
+    "lecture_id": "L22",
+    "section_id": "L22.S5",
+    "section_title": "Biases in data and labels",
+    "page_start": 37,
+    "page_end": 41,
+    "key_terms": ["selection bias", "out-group homogeneity", "representation bias", "biased labels", "annotator worldview"],
+    "summary": "Organizes dataset bias sources including non-representative sampling, out-group homogeneity effects, under/negative representation of groups, and biased labels driven by annotator worldviews. "
+    },
+    {
+    "lecture_id": "L22",
+    "section_id": "L22.S6",
+    "section_title": "Biases in interpretation and decisions",
+    "page_start": 42,
+    "page_end": 46,
+    "key_terms": ["confirmation bias", "overgeneralization", "correlation fallacy", "automation bias", "decision support"],
+    "summary": "Highlights how biases arise at interpretation time—confirming priors, overgeneralizing from limited evidence, mistaking correlation for causation, and deferring to automated recommendations—even when the underlying data/model is imperfect. "
+    },
+    {
+    "lecture_id": "L22",
+    "section_id": "L22.S7",
+    "section_title": "Bias network effect and Q1",
+    "page_start": 47,
+    "page_end": 53,
+    "key_terms": ["bias amplification", "feedback loops", "human data", "deployment effects", "class discussion"],
+    "summary": "Argues that ML trained on human data can perpetuate and amplify existing bias through feedback loops (“bias network effect”), then transitions to in-lecture discussion questions. "
+    },
+    {
+    "lecture_id": "L22",
+    "section_id": "L22.S8",
+    "section_title": "Criminal justice prediction examples",
+    "page_start": 54,
+    "page_end": 56,
+    "key_terms": ["predictive policing", "hot-spot prediction", "reported crime bias", "sentencing risk scores", "disparate impact"],
+    "summary": "Uses predictive policing and sentencing risk assessment examples to show how biased observations and historical records can yield systematically unfair predictions and downstream outcomes. "
+    },
+    {
+    "lecture_id": "L22",
+    "section_id": "L22.S9",
+    "section_title": "Data practices and exploration tools",
+    "page_start": 57,
+    "page_end": 61,
+    "key_terms": ["know your data", "skews and correlations", "hard cases test set", "multiple sources", "Facets", "dataset visualization"],
+    "summary": "Gives practical guidance for mitigating bias via data work: understand skews/correlations, avoid overly-similar train/test splits, add diverse sources, evaluate hard use-cases, and use exploration tools like dataset/feature visualizers. "
+    },
+    {
+    "lecture_id": "L22",
+    "section_id": "L22.S10",
+    "section_title": "ML mitigation: adversarial learning",
+    "page_start": 62,
+    "page_end": 65,
+    "key_terms": ["debiasing", "fair representations", "adversarial multitask learning", "remove sensitive signal", "protected attributes"],
+    "summary": "Introduces adversarial multi-task learning as a technique to learn representations that support the main decision task while reducing predictability of undesired sensitive attributes. "
+    },
+    {
+    "lecture_id": "L22",
+    "section_id": "L22.S11",
+    "section_title": "Model cards and responsible release",
+    "page_start": 66,
+    "page_end": 71,
+    "key_terms": ["model cards", "transparency", "intended use", "subgroup evaluation", "metrics", "dataset cards", "intersectional analysis"],
+    "summary": "Covers responsible release practices, focusing on model cards: documenting intended use, factors/subgroups, metrics, evaluation/training data, and caveats, and emphasizing disaggregated/intersectional evaluation to surface performance gaps. "
+    },
+    {
+    "lecture_id": "L22",
+    "section_id": "L22.S12",
+    "section_title": "Fairness, justice, and tradeoffs",
+    "page_start": 72,
+    "page_end": 83,
+    "key_terms": ["fairness definitions", "protected attributes", "equal opportunity", "equal outcome", "incompatible goals", "ethical choices"],
+    "summary": "Frames fairness and justice as distinct goals defined with respect to protected attributes, contrasts equal opportunity vs equal outcome, explains why multiple fairness criteria can be mutually incompatible, and closes with key reminders and upcoming course items. "
+    },
+    
+    
+    
+    {
+    "lecture_id": "L23",
+    "section_id": "L23.S1",
+    "section_title": "Lecture Goals and Agenda",
+    "page_start": 1,
+    "page_end": 2,
+    "key_terms": ["1D signals", "audio", "frequencies", "deep networks", "time series"],
+    "summary": "Introduces the lecture topic (1D signals and audio) and outlines the plan: frequency-based representations, deep networks for audio, and other 1D time-series tasks. "
+    },
+    {
+    "lecture_id": "L23",
+    "section_id": "L23.S2",
+    "section_title": "1D Time Series Motivation",
+    "page_start": 3,
+    "page_end": 5,
+    "key_terms": ["time series", "periodic", "multi-scale trends", "smoothing", "differencing"],
+    "summary": "Motivates 1D time-series problems (stocks, vibrations, trends, temperature, audio) and highlights key differences: periodic structure, multiple time scales, and variable-length sequences often analyzed via windows or cumulative summaries."
+    },
+    {
+    "lecture_id": "L23",
+    "section_id": "L23.S3",
+    "section_title": "Temperature Forecasting as Example",
+    "page_start": 6,
+    "page_end": 10,
+    "key_terms": ["windowing", "features", "linear regression", "nearest neighbor", "random forest", "filters", "padding"],
+    "summary": "Uses the HW-style city temperature prediction to show common handling of time series via windowed inputs and classic predictors, then generalizes to feature enrichment, reframing with differences, and 1D filtering operations for smoothing or edge-like change detection."
+    },
+    {
+    "lecture_id": "L23",
+    "section_id": "L23.S4",
+    "section_title": "ARIMA and SARIMA Models",
+    "page_start": 11,
+    "page_end": 14,
+    "key_terms": ["ARIMA", "SARIMA", "autoregressive", "moving average", "integrated differencing", "seasonality", "p d q"],
+    "summary": "Introduces ARIMA as a statistical model that predicts differences from recent history (and recent errors), then extends to SARIMA by adding seasonal terms to capture recurring cycles (e.g., annual seasonality)."
+    },
+    {
+    "lecture_id": "L23",
+    "section_id": "L23.S5",
+    "section_title": "Deep Forecasting and Practical Tradeoffs",
+    "page_start": 15,
+    "page_end": 17,
+    "key_terms": ["time-series transformers", "TFT", "Informer", "N-BEATs", "XGBoost", "interpretability", "stability"],
+    "summary": "Discusses deep models for forecasting and the idea of transferable representations, but emphasizes that in practice tree-based and statistical models are often preferred due to interpretability, compute cost, controllability, and maintainability; includes an in-lecture quiz checkpoint."
+    },
+    {
+    "lecture_id": "L23",
+    "section_id": "L23.S6",
+    "section_title": "Need Frequency Representations",
+    "page_start": 18,
+    "page_end": 20,
+    "key_terms": ["frequency", "Fourier series", "sinusoids", "amplitude", "phase", "basis functions"],
+    "summary": "Transitions from time-series forecasting to audio by motivating frequency-domain views, introducing the Fourier-series idea that signals can be represented as sums of sinusoids with different amplitudes, frequencies, and phases."
+    },
+    {
+    "lecture_id": "L23",
+    "section_id": "L23.S7",
+    "section_title": "Frequency Spectra Examples",
+    "page_start": 21,
+    "page_end": 29,
+    "key_terms": ["frequency spectrum", "harmonics", "square wave", "decomposition", "coefficients", "spectral peaks"],
+    "summary": "Builds intuition for spectra via worked visual examples: decomposing signals into sinusoidal components, showing how complex waveforms (like square-like patterns) correspond to characteristic frequency peaks and harmonic structure."
+    },
+    {
+    "lecture_id": "L23",
+    "section_id": "L23.S8",
+    "section_title": "Sound, Sampling, Spectrograms",
+    "page_start": 30,
+    "page_end": 33,
+    "key_terms": ["digital audio", "sampling rate", "spectrogram", "time-frequency", "power", "mel scale", "decibels"],
+    "summary": "Defines sound as overlaid sinusoids and explains digital recording via high-rate sampling, then introduces spectrograms as windowed time-frequency power representations and mel spectrograms as a perceptually motivated (log-scale) frequency mapping."
+    },
+    {
+    "lecture_id": "L23",
+    "section_id": "L23.S9",
+    "section_title": "Audio Classification and ASR Pipeline",
+    "page_start": 34,
+    "page_end": 39,
+    "key_terms": ["audio classification", "CNN", "augmentation", "time shift", "masking", "ASR", "MFCC", "LSTM", "WER"],
+    "summary": "Covers a standard deep-audio pipeline: convert waveforms to (mel) spectrogram “images” and apply vision-style networks with audio-specific augmentation; then outlines automatic speech recognition using MFCC/features with recurrent modeling, decoding character probabilities, and reporting error via WER/CER."
+    },
+    {
+    "lecture_id": "L23",
+    "section_id": "L23.S10",
+    "section_title": "Audio Tools and Foundation Models",
+    "page_start": 40,
+    "page_end": 45,
+    "key_terms": ["librosa", "torchaudio", "HuggingFace", "WhisperX", "MusicGen", "UniAudio", "Qwen-Audio", "takeaways"],
+    "summary": "Lists practical audio tooling (Python libraries and model hubs), surveys notable audio foundation models across speech/music/general audio, and ends with recap bullets and course logistics/what’s next. "
+    },
+    
+    
+    
+    {
+    "lecture_id": "L25",
+    "section_id": "L25.S1",
+    "section_title": "Motivation and roadmap",
+    "page_start": 1,
+    "page_end": 3,
+    "key_terms": ["reinforcement learning", "Breakout", "Atari", "DQN", "PPO", "RLHF"],
+    "summary": "Motivates reinforcement learning via game-playing (e.g., Breakout) and previews the lecture topics: Deep Q-Learning, PPO in multi-agent hide-and-seek, and RLHF-related ideas."
+    },
+    {
+    "lecture_id": "L25",
+    "section_id": "L25.S2",
+    "section_title": "RL problem formulation",
+    "page_start": 4,
+    "page_end": 5,
+    "key_terms": ["state", "action", "policy", "reward", "expected return", "discount factor"],
+    "summary": "Defines the RL setup (state, action, policy, reward) and the goal of maximizing expected discounted future reward, with a pointer to DeepMind’s Breakout example."
+    },
+    {
+    "lecture_id": "L25",
+    "section_id": "L25.S3",
+    "section_title": "Q-learning and Bellman equation",
+    "page_start": 6,
+    "page_end": 9,
+    "key_terms": ["Q(s,a)", "value function", "Bellman equation", "discounted reward", "TD target", "bootstrapping"],
+    "summary": "Introduces Q-learning as learning an action-value function and derives the Bellman recursion for discounted returns, motivating TD-style updates using next-step estimates as training targets."
+    },
+    {
+    "lecture_id": "L25",
+    "section_id": "L25.S4",
+    "section_title": "Stability: experience replay",
+    "page_start": 10,
+    "page_end": 13,
+    "key_terms": ["experience replay", "correlated samples", "off-policy", "epsilon-greedy", "reward design", "gamma"],
+    "summary": "Explains why learning from consecutive steps can be inefficient and unstable, then introduces experience replay to decorrelate training data, and discusses practical choices like reward shaping and discount factor."
+    },
+    {
+    "lecture_id": "L25",
+    "section_id": "L25.S5",
+    "section_title": "Deep DQN architecture and results",
+    "page_start": 14,
+    "page_end": 17,
+    "key_terms": ["deep Q-network", "CNN", "Atari frames", "Q-values per action", "learning curves", "human-level score"],
+    "summary": "Shows how DQN models Q with a neural network (frame stacks to action-value outputs) and presents empirical results/visualizations, including training curves, representation plots, and performance relative to human level."
+    },
+    {
+    "lecture_id": "L25",
+    "section_id": "L25.S6",
+    "section_title": "Quiz checkpoint Q1–Q4",
+    "page_start": 18,
+    "page_end": 18,
+    "key_terms": ["quiz", "DQN", "Bellman update", "experience replay"],
+    "summary": "Checkpoint slide for in-class questions Q1–Q4 on DQN and Q-learning fundamentals."
+    },
+    {
+    "lecture_id": "L25",
+    "section_id": "L25.S7",
+    "section_title": "Multi-agent hide and seek",
+    "page_start": 19,
+    "page_end": 20,
+    "key_terms": ["multi-agent RL", "autocurricula", "emergent strategies", "state features", "reward design"],
+    "summary": "Introduces a multi-agent hide-and-seek setting where agents develop strategies through competition, describing state encoding, direct action prediction, and a simple reward definition for hiders vs seekers."
+    },
+    {
+    "lecture_id": "L25",
+    "section_id": "L25.S8",
+    "section_title": "Policy optimization and PPO",
+    "page_start": 21,
+    "page_end": 26,
+    "key_terms": ["policy optimization", "actor-critic", "value function V(s)", "policy π(a|s)", "advantage", "PPO", "clipping", "entropy bonus"],
+    "summary": "Presents policy optimization with value and policy functions using advantage estimates, then introduces PPO’s clipped objective (plus value loss and entropy bonus) and sketches the PPO training loop and usage examples."
+    },
+    {
+    "lecture_id": "L25",
+    "section_id": "L25.S9",
+    "section_title": "DQN vs PPO and RL approaches",
+    "page_start": 27,
+    "page_end": 29,
+    "key_terms": ["on-policy", "off-policy", "continuous actions", "exploration", "behavioral cloning", "model-based RL", "world models"],
+    "summary": "Compares DQN and PPO (action spaces, on-policy vs off-policy, exploration behavior) and summarizes four common RL approaches, followed by a second quiz checkpoint (Q5–Q8)."
+    },
+    {
+    "lecture_id": "L25",
+    "section_id": "L25.S10",
+    "section_title": "RLHF and preference alignment",
+    "page_start": 30,
+    "page_end": 34,
+    "key_terms": ["RLHF", "preference model", "reward model", "fine-tuning", "alignment", "sycophancy"],
+    "summary": "Introduces RLHF as aligning outputs to human preferences via a learned reward model and subsequent RL fine-tuning, then discusses sycophancy as an alignment failure mode with illustrative examples."
+    },
+    {
+    "lecture_id": "L25",
+    "section_id": "L25.S11",
+    "section_title": "Failure modes and takeaways",
+    "page_start": 35,
+    "page_end": 43,
+    "key_terms": ["reward hacking", "alignment faking", "model reliability", "robustness", "course wrap-up", "exam schedule"],
+    "summary": "Discusses how models can be hard to reward-train in the intended way (including examples of model behavior under different prompting/testing and references to alignment-faking), then closes with key RL takeaways and end-of-semester logistics."
+    }
+    ]
+    
+    
+    
+    

@@ -1,0 +1,1563 @@
+[
+  {
+    "qid": "PQ.L2.Q1",
+    "source": "word",
+    "lecture_hint": "L2",
+    "section_hint": "",
+    "question_text": "Q1. Which of these are false?",
+    "options": [
+      "Processing data may make information easier to access, but you will always lose some information.",
+      "Although an image, document, and audio signal all seem very different to humans, each of them needs to be represented as an array of numbers to apply machine learning.",
+      "You can use the same set of examples to train your algorithm as you use to test it.",
+      "An underlying assumption of machine learning is that examples with some things in common (e.g. input features) are likely to have other things in common (e.g. target labels)"
+    ],
+    "answer": [],
+    "question_type": "multi_select"
+  },
+  {
+    "qid": "PQ.L2.Q2",
+    "source": "word",
+    "lecture_hint": "L2",
+    "section_hint": "",
+    "question_text": "Q2. Which of these types of data can be represented as an array of numbers?",
+    "options": [
+      "Free-form text",
+      "An image",
+      "Time-series, e.g. amplitude over time",
+      "A mix of categorical and numerical data, e.g. from a house sale form"
+    ],
+    "answer": [],
+    "question_type": "mcq"
+  },
+  {
+    "qid": "PQ.L2.Q3",
+    "source": "word",
+    "lecture_hint": "L2",
+    "section_hint": "",
+    "question_text": "Q3.  You've defined a k-nearest neighbor classifier knn(x_query, x_train, y_train, K) that outputs the predicted query labels.   Suppose x_train and x_test are created to be random 10-dim vectors, also with random binary labels y_train and y_test.    Which of these are true?",
+    "options": [
+      "knn(x_test, x_train, y_train K=1) is expected to have a testing error rate of 50%",
+      "knn(x_test, x_train, y_train, K=3) is expected to have a testing error rate of 50%",
+      "knn(x_train, x_train, y_train, K=1) is expected to have a training error rate of 0%",
+      "knn(x_train, x_train, y_train, K=3) is expected to have a training error rate of 0%"
+    ],
+    "answer": [],
+    "question_type": "multi_select"
+  },
+  {
+    "qid": "PQ.L2.Q4",
+    "source": "word",
+    "lecture_hint": "L2",
+    "section_hint": "",
+    "question_text": "Q4. Which of these are true?",
+    "options": [
+      "A KNN classifier can be used even if there is only one example per class.",
+      "The accuracy of KNN depends a lot on the feature representation and the number of examples",
+      "As K increases, the decision boundary gets sharper"
+    ],
+    "answer": [],
+    "question_type": "multi_select"
+  },
+  {
+    "qid": "PQ.L2.Q5",
+    "source": "word",
+    "lecture_hint": "L2",
+    "section_hint": "",
+    "question_text": "Q5. In the table below, what is the error rate?",
+    "options": [
+      "0%",
+      "20%",
+      "40%",
+      "60%",
+      "80%",
+      "100%"
+    ],
+    "answer": [],
+    "question_type": "numeric"
+  },
+  {
+    "qid": "PQ.L2.Q6",
+    "source": "word",
+    "lecture_hint": "L2",
+    "section_hint": "",
+    "question_text": "Q6. Based on the same table, which row of this confusion matrix has an error?",
+    "options": [
+      "L",
+      "T",
+      "W"
+    ],
+    "answer": [],
+    "question_type": "mcq"
+  },
+  {
+    "qid": "PQ.L3.Q1",
+    "source": "word",
+    "lecture_hint": "L3",
+    "section_hint": "",
+    "question_text": "Q1. If yesterday's temperature is 1C, what is today's predicted temperature using 3-NN? (choose closest)",
+    "options": [
+      "1.2",
+      "0",
+      "-1",
+      "-1.4",
+      "-2.1"
+    ],
+    "answer": [],
+    "question_type": "mcq"
+  },
+  {
+    "qid": "PQ.L3.Q2",
+    "source": "word",
+    "lecture_hint": "L3",
+    "section_hint": "",
+    "question_text": "Q2. If yesterday's temperature is 25C, what is the predicted temperature for today using 1-NN?",
+    "options": [
+      "1.5",
+      "3.5",
+      "15.0",
+      "25.0",
+      "No prediction is valid"
+    ],
+    "answer": [],
+    "question_type": "mcq"
+  },
+  {
+    "qid": "PQ.L3.Q3",
+    "source": "word",
+    "lecture_hint": "L3",
+    "section_hint": "",
+    "question_text": "Q3. Which of these is a regression problem?",
+    "options": [
+      "Predict a child’s height at age 12 given the parents’ heights and child’s height at ages 0 to 3.",
+      "Predict whether a child will be taller than average or shorter than average.",
+      "Predict the price of Nvidia stock in 1 month",
+      "Predict how many days it will take for a house to sell.",
+      "Predict whether a house will sell in 0-3 months, 3-6 months, or longer."
+    ],
+    "answer": [],
+    "question_type": "mcq"
+  },
+  {
+    "qid": "PQ.L3.Q4",
+    "source": "word",
+    "lecture_hint": "L3",
+    "section_hint": "",
+    "question_text": "Q4. If we increase K in K-NN, which of these should  increase?",
+    "options": [
+      "Bias",
+      "Variance",
+      "Generalization Error",
+      "Test error"
+    ],
+    "answer": [],
+    "question_type": "mcq"
+  },
+  {
+    "qid": "PQ.L3.Q5",
+    "source": "word",
+    "lecture_hint": "L3",
+    "section_hint": "",
+    "question_text": "Q5. If we increase K in K-NN, which of these should  decrease?",
+    "options": [
+      "Bias",
+      "Variance",
+      "Generalization error",
+      "Test error"
+    ],
+    "answer": [],
+    "question_type": "mcq"
+  },
+  {
+    "qid": "PQ.L3.Q6",
+    "source": "word",
+    "lecture_hint": "L3",
+    "section_hint": "",
+    "question_text": "Q7. I plot training error and validation error as I change one of the hyperparameters of my model (e.g. K). I see signs of overfitting when...",
+    "options": [
+      "Training error drops",
+      "Training error reaches zero",
+      "Training error starts to go up",
+      "Validation error drops",
+      "Validation error starts to rise"
+    ],
+    "answer": [],
+    "question_type": "mcq"
+  },
+  {
+    "qid": "PQ.L4.Q1",
+    "source": "word",
+    "lecture_hint": "L4",
+    "section_hint": "",
+    "question_text": "Q1. Which of these statements are true?",
+    "options": [
+      "Even if we are just doing brute force (exact) search, using libraries like FAISS can give a huge speed-up",
+      "Locality sensitive hashing can guarantee to return an exact match, as long as you don't use too many hash projections",
+      "In random projection LSH, with more bits, you will typically get better recall, but it takes longer"
+    ],
+    "answer": [],
+    "question_type": "mcq"
+  },
+  {
+    "qid": "PQ.L4.Q2",
+    "source": "word",
+    "lecture_hint": "L4",
+    "section_hint": "",
+    "question_text": "Q2. Which of these statements are true?",
+    "options": [
+      "K-means is guaranteed to reach a global optimum",
+      "K-means is guaranteed to reach a local optimum (solution cannot be improved by either re-assigning points or updating cluster centers)",
+      "If there is much more variance along one dimension than the others, that dimension will have more effect on the K-means clustering",
+      "K-means can be viewed as a kind of compression, if you represent each data point with the id of its cluster center",
+      "The quality of a K-means solution can be evaluated with RMSE (based on distance of each point to its nearest cluster center) or purity (if labels are available)"
+    ],
+    "answer": [],
+    "question_type": "mcq"
+  },
+  {
+    "qid": "PQ.L4.Q3",
+    "source": "word",
+    "lecture_hint": "L4",
+    "section_hint": "",
+    "question_text": "Q3. Since I have so many data points, K-means is too slow. So I used....",
+    "options": [
+      "Hierarchical K-means",
+      "Agglomerative clustering",
+      "Neither one helps with that problem"
+    ],
+    "answer": [],
+    "question_type": "mcq"
+  },
+  {
+    "qid": "PQ.L4.Q4",
+    "source": "word",
+    "lecture_hint": "L4",
+    "section_hint": "",
+    "question_text": "Q4. I think my data has some kind of manifold structure to it, so instead of K-means, I used....",
+    "options": [
+      "Hierarchical K-means",
+      "Agglomerative clustering",
+      "Neither one helps reflect the neighborhood structure"
+    ],
+    "answer": [],
+    "question_type": "mcq"
+  },
+  {
+    "qid": "PQ.L5.Q1",
+    "source": "word",
+    "lecture_hint": "L5",
+    "section_hint": "",
+    "question_text": "Q1. In what direction is the first PCA dimension?",
+    "options": [
+      "Vertical",
+      "Horizontal",
+      "Diagonal",
+      "None of these"
+    ],
+    "answer": [],
+    "question_type": "mcq"
+  },
+  {
+    "qid": "PQ.L5.Q2",
+    "source": "word",
+    "lecture_hint": "L5",
+    "section_hint": "",
+    "question_text": "Q2. If X consists of N data points of d dimensions, how many PCA components are needed to guarantee the data can be perfectly reconstructed?",
+    "options": [
+      "N",
+      "d",
+      "N*d",
+      "min(N, d)",
+      "max(N, d)",
+      "It's not possible with any number"
+    ],
+    "answer": [],
+    "question_type": "mcq"
+  },
+  {
+    "qid": "PQ.L5.Q3",
+    "source": "word",
+    "lecture_hint": "L5",
+    "section_hint": "",
+    "question_text": "Q3. PCA aims to create a basis function, such that...",
+    "options": [
+      "The first dimension is the direction of greatest variance",
+      "Each vector is orthogonal to each other vector",
+      "First N vectors are the linear projection onto N dimensions that maximally preserves the original data variance",
+      "As much important information as possible is retained in the first dimensions"
+    ],
+    "answer": [],
+    "question_type": "mcq"
+  },
+  {
+    "qid": "PQ.L5.Q4",
+    "source": "word",
+    "lecture_hint": "L5",
+    "section_hint": "",
+    "question_text": "Q4. Which of these embeddings are designed to preserve local structure (similarities of nearby points)?",
+    "options": [
+      "PCA",
+      "MDS",
+      "ISOMAP",
+      "t-SNE",
+      "UMAP"
+    ],
+    "answer": [],
+    "question_type": "mcq"
+  },
+  {
+    "qid": "PQ.L6.Q1",
+    "source": "word",
+    "lecture_hint": "L6",
+    "section_hint": "",
+    "question_text": "Q1. In which of these cases is linear regression a better choice than KNN regression?",
+    "options": [
+      "You have few data points, and there are strong correlations between individual features and target value",
+      "You have data for a trend over time, and you want to extrapolate to a future time",
+      "The target value depends on the input features in complex ways that may require considering multiple features together",
+      "You want a very fast regression function",
+      "You want some measure of which features are most important"
+    ],
+    "answer": [],
+    "question_type": "mcq"
+  },
+  {
+    "qid": "PQ.L6.Q2",
+    "source": "word",
+    "lecture_hint": "L6",
+    "section_hint": "",
+    "question_text": "Q2. Which of these is true?",
+    "options": [],
+    "answer": [],
+    "question_type": "mcq"
+  },
+  {
+    "qid": "PQ.L2.Q7",
+    "source": "word",
+    "lecture_hint": "L2",
+    "section_hint": "",
+    "question_text": "Q3. Suppose x1 and x2 contain almost the same information, but x2 is slightly more informative  for predicting y.  For example, to predict height of a child,  x1 is an integer number of years and x2 is floating point number of years. Which of these are true?",
+    "options": [],
+    "answer": [],
+    "question_type": "multi_select"
+  },
+  {
+    "qid": "PQ.L2.Q8",
+    "source": "word",
+    "lecture_hint": "L2",
+    "section_hint": "",
+    "question_text": "Q4. Which of these are true?",
+    "options": [
+      "With more training data, regularization has less benefit",
+      "With less training data, regularization has more benefit",
+      "Regularization introduces bias but decreases the variance, which is expected to increase training error but might decrease test error",
+      "As you get more training data, the training error is expected to increase.",
+      "As you get more training data, the gap narrows between prediction error on the train and test sets."
+    ],
+    "answer": [],
+    "question_type": "multi_select"
+  },
+  {
+    "qid": "PQ.L7.Q1",
+    "source": "word",
+    "lecture_hint": "L7",
+    "section_hint": "",
+    "question_text": "Q1. What is being maximized in linear logistic regression?",
+    "options": [
+      "The log probability of the true labels given the features, e.g. sum_n log P(y_n | x_n)",
+      "The sum of log odds ratios, e.g. sum_n log [P(y_n | x_n) / log P(~y_n | x_n)]",
+      "The sum of probabilities of the labels given data, e.g. sum_n P(y_n | x_n)",
+      "Something else"
+    ],
+    "answer": [],
+    "question_type": "mcq"
+  },
+  {
+    "qid": "PQ.L7.Q2",
+    "source": "word",
+    "lecture_hint": "L7",
+    "section_hint": "",
+    "question_text": "Q2. Suppose for a spam classifier we have 5K training examples with 100 feature dimensions.  Which of these is an advantage of linear logistic regression, compared to KNN?",
+    "options": [
+      "Faster to learn a model",
+      "Faster prediction",
+      "Requires less storage",
+      "Can assign different importance to different features",
+      "Can fit more complex decision functions",
+      "Has lower training error",
+      "Has less generalization error"
+    ],
+    "answer": [],
+    "question_type": "mcq"
+  },
+  {
+    "qid": "PQ.L7.Q3",
+    "source": "word",
+    "lecture_hint": "L7",
+    "section_hint": "",
+    "question_text": "Q3. In the plot below, the solid line is the decision boundary, and the dashed lines represent a margin of 1. Which of these are true?",
+    "options": [
+      "If I remove an 'x' that is not circled and retrain a logistic regression model, the decision boundary will change.",
+      "If I remove an 'x' that is not circled and retrain a linear SVM model, the decision boundary will change.",
+      "If I remove a circled data point and retrain a linear SVM model, the decision boundary will change.",
+      "Every data point affects the classifier weights in a logistic regression model, but only support vectors affect the weights in an SVM"
+    ],
+    "answer": [],
+    "question_type": "multi_select"
+  },
+  {
+    "qid": "PQ.L7.Q4",
+    "source": "word",
+    "lecture_hint": "L7",
+    "section_hint": "",
+    "question_text": "Q4. Which of these are true?",
+    "options": [
+      "If my data is not linearly separable, I can't use an SVM model.",
+      "The use of a slack variable enables SVM models to fit to data that cannot be perfectly separated",
+      "A linear SVM and linear logistic regression have the same classifier form, but will find different parameters due to differing objective/loss functions",
+      "Kernelized SVM models can fit non-linear decision functions"
+    ],
+    "answer": [],
+    "question_type": "multi_select"
+  },
+  {
+    "qid": "PQ.L8.Q1",
+    "source": "word",
+    "lecture_hint": "L8",
+    "section_hint": "",
+    "question_text": "Q1. If we want to predict y from x1 and x2, under the Naive Bayes classifier assumption, what is P(y, x1, x2)?",
+    "options": [
+      "P(x1 | y)P(x2|y)P(y)",
+      "P(y|x1)P(y|x2)P(y)",
+      "P(x1)P(x2)P(y)",
+      "P(x1|y)P(x2|y)",
+      "P(x1|y) + P(x2|y) + P(y)"
+    ],
+    "answer": [],
+    "question_type": "mcq"
+  },
+  {
+    "qid": "PQ.L8.Q2",
+    "source": "word",
+    "lecture_hint": "L8",
+    "section_hint": "",
+    "question_text": "Q2. For the data table below, what is P(x1=1,x2=1,y=1) under the Naive Bayes classifier assumption without using a prior?",
+    "options": [
+      "1/2*3/4*1/2",
+      "3/4 * 3/4*1/2",
+      "5/8*5/8*1/2",
+      "3/4*3/4",
+      "My head hurts."
+    ],
+    "answer": [],
+    "question_type": "mcq"
+  },
+  {
+    "qid": "PQ.L8.Q3",
+    "source": "word",
+    "lecture_hint": "L8",
+    "section_hint": "",
+    "question_text": "Q3. For the same data table, what is P(x1=1,x2=1,y=1) under the Naive Bayes classifier assumption using the prior alpha=1?",
+    "options": [
+      "1/2*3/4*1/2",
+      "3/4 * 3/4*1/2",
+      "5/8*5/8*1/2",
+      "2/3 * 2/3*1/2",
+      "My head hurts."
+    ],
+    "answer": [],
+    "question_type": "mcq"
+  },
+  {
+    "qid": "PQ.L8.Q4",
+    "source": "word",
+    "lecture_hint": "L8",
+    "section_hint": "",
+    "question_text": "Q4. Suppose I wanted to identify a fruit based on its weight, color (yellow, green, ...), and shape (round, elongated, ...) . Which of these probability functions would make sense to model with a categorical distribution?",
+    "options": [
+      "P(weight | fruit_type)",
+      "P(color | fruit_type)",
+      "P(shape | fruit_type)"
+    ],
+    "answer": [],
+    "question_type": "mcq"
+  },
+  {
+    "qid": "PQ.L8.Q5",
+    "source": "word",
+    "lecture_hint": "L8",
+    "section_hint": "",
+    "question_text": "Q5. Suppose I wanted to identify a fruit based on its weight, color (yellow, green, ...), and shape (round, elongated, ...) . Which of these  probability functions  would make sense to model with a Gaussian distribution?",
+    "options": [
+      "P(weight | fruit_type)",
+      "P(color | fruit_type)",
+      "P(shape | fruit_type)"
+    ],
+    "answer": [],
+    "question_type": "mcq"
+  },
+  {
+    "qid": "PQ.L8.Q6",
+    "source": "word",
+    "lecture_hint": "L8",
+    "section_hint": "",
+    "question_text": "Q6. Does Naive Bayes still apply, even if the class to predict and features are a mix of discrete and continuous variables?",
+    "options": [
+      "Yes",
+      "No",
+      "Sometimes, not always"
+    ],
+    "answer": [],
+    "question_type": "mcq"
+  },
+  {
+    "qid": "PQ.L9.Q1",
+    "source": "word",
+    "lecture_hint": "L9",
+    "section_hint": "",
+    "question_text": "Q1. Suppose I want to model the probability of a penguin's height. I think there are probably two groups of penguins (e.g. male or female) and the height has a Gaussian distribution for each group, but all I have recorded is the heights of many penguins.  What is the latent variable?",
+    "options": [
+      "The number of penguins",
+      "The mean and std of penguin height for each group",
+      "Whether each penguin is in group 1 or 2",
+      "The fraction of penguins that are in group 1 or 2",
+      "The height of each penguin in our data"
+    ],
+    "answer": [],
+    "question_type": "mcq"
+  },
+  {
+    "qid": "PQ.L9.Q2",
+    "source": "word",
+    "lecture_hint": "L9",
+    "section_hint": "",
+    "question_text": "Q2. Suppose I want to model the probability of a penguin's height. I think there are probably two groups of penguins (e.g. male or female) and the height has a Gaussian distribution for each group, but all I have recorded is the heights of many penguins.  Which of these are model parameters?",
+    "options": [
+      "The number of penguins",
+      "The mean and std of penguin height for each group",
+      "Whether each penguin is in group 1 or 2",
+      "The fraction of penguins that are in group 1 or 2",
+      "The height of each penguin in our data"
+    ],
+    "answer": [],
+    "question_type": "mcq"
+  },
+  {
+    "qid": "PQ.L9.Q3",
+    "source": "word",
+    "lecture_hint": "L9",
+    "section_hint": "",
+    "question_text": "Q3. Which of these are characteristics of an EM-applicable problem?",
+    "options": [
+      "There is a probabilistic model for observed variable(s), conditioned on unobserved variable(s)",
+      "I know the values of the parameters for my probability functions.  I just don't know the values of some latent variables.",
+      "There is one model that is likely a good fit to all the data.",
+      "I have multiple models that can be fit to different portions of the data, based on known IDs."
+    ],
+    "answer": [],
+    "question_type": "mcq"
+  },
+  {
+    "qid": "PQ.L9.Q4",
+    "source": "word",
+    "lecture_hint": "L9",
+    "section_hint": "",
+    "question_text": "Q4. The \"E\" in the EM algorithm stands for:",
+    "options": [
+      "Computing the likelihood of hidden variables based on current model parameters",
+      "Computing the expected value of model parameters based on most likely assignments of hidden values",
+      "Estimating the most likely model parameters, weighted by the hidden variable likelihoods"
+    ],
+    "answer": [],
+    "question_type": "mcq"
+  },
+  {
+    "qid": "PQ.L9.Q5",
+    "source": "word",
+    "lecture_hint": "L9",
+    "section_hint": "",
+    "question_text": "Q5. The \"M\" in the EM algorithm stands for:",
+    "options": [
+      "Selecting the most likely values for hidden variables, given the current model parameters",
+      "Solving for the most likely model parameters, using the current hidden variable likelihoods",
+      "Computing the likelihood of hidden variables based on current model parameters"
+    ],
+    "answer": [],
+    "question_type": "mcq"
+  },
+  {
+    "qid": "PQ.L9.Q6",
+    "source": "word",
+    "lecture_hint": "L9",
+    "section_hint": "",
+    "question_text": "Q6. Identify the wrong statement: The EM algorithm involves:",
+    "options": [
+      "Identifying which variables are observed (x) and which are latent (z), and selecting a probabilistic model for P(x | z, theta)",
+      "Initializing model parameters theta",
+      "Iteration E-Step: Compute P(z | x, theta(t)), where theta(t) is current estimate of theta",
+      "Iteration M-step: Solve for theta that maximizes the expected log P(x,z | theta)",
+      "Stop iterating after some number of iterations or when the likelihoods of values of hidden variables don't change much",
+      "Nothing is wrong."
+    ],
+    "answer": [],
+    "question_type": "mcq"
+  },
+  {
+    "qid": "PQ.L9.Q7",
+    "source": "word",
+    "lecture_hint": "L9",
+    "section_hint": "",
+    "question_text": "Q7. Which of these are true?",
+    "options": [
+      "The EM algorithm is a method for maximum likelihood estimation in the presence of missing or incomplete data.",
+      "The EM algorithm guarantees convergence to the global maximum of the likelihood function for any given dataset.",
+      "The E-step of the EM algorithm computes the maximum likelihood estimate of the parameters given the observed data.",
+      "In the EM algorithm, the likelihood of the observed data increases after each iteration of the algorithm."
+    ],
+    "answer": [],
+    "question_type": "multi_select"
+  },
+  {
+    "qid": "PQ.L10.Q1",
+    "source": "word",
+    "lecture_hint": "L10",
+    "section_hint": "",
+    "question_text": "Q1. Which of these PDF estimation methods is parametric or semi-parametric?",
+    "options": [
+      "Gaussian",
+      "Mixture of Gaussians",
+      "Uniform",
+      "Exponential",
+      "Normalized Histogram",
+      "Kernel Density Estimation"
+    ],
+    "answer": [],
+    "question_type": "mcq"
+  },
+  {
+    "qid": "PQ.L10.Q2",
+    "source": "word",
+    "lecture_hint": "L10",
+    "section_hint": "",
+    "question_text": "Q2. Which of these PDF estimation methods can be computed in closed form (non-iterative fitting)?",
+    "options": [
+      "Gaussian",
+      "Mixture of Gaussians",
+      "Uniform",
+      "Exponential",
+      "Normalized Histogram",
+      "Kernel Density Estimation"
+    ],
+    "answer": [],
+    "question_type": "mcq"
+  },
+  {
+    "qid": "PQ.L11.Q1",
+    "source": "word",
+    "lecture_hint": "L11",
+    "section_hint": "",
+    "question_text": "Q1. If my salary data became corrupted, such that some values were replaced with \"0\", which of these statistics would be most affected?",
+    "options": [
+      "75th percentile",
+      "mean",
+      "median",
+      "max",
+      "min"
+    ],
+    "answer": [],
+    "question_type": "mcq"
+  },
+  {
+    "qid": "PQ.L11.Q2",
+    "source": "word",
+    "lecture_hint": "L11",
+    "section_hint": "",
+    "question_text": "Q2. Which of these is a good way to check for outliers in multidimensional data?",
+    "options": [
+      "Fit a probabilistic model, such as MoG. The lowest probability points may be outliers.",
+      "Threshold each dimension separately based on percentiles.  Points outside of percentile range in any dimension may be outliers.",
+      "Compute distance to the mean.  Points with a high distance may be outliers.",
+      "Compress the data, e.g. using PCA or an autoencoder.  The data points with the highest reconstruction error may be outliers.",
+      "Project the data in a low dimensional space.  Points that are far from the others or mixed in with other labels (if available) may be outliers.",
+      "Compute the 5-nearest neighbors of each data point and the average distance to the points.  Outliers may have distances that are much higher than that of their neighbors."
+    ],
+    "answer": [],
+    "question_type": "mcq"
+  },
+  {
+    "qid": "PQ.L11.Q3",
+    "source": "word",
+    "lecture_hint": "L11",
+    "section_hint": "",
+    "question_text": "Q3. Which method(s) try to find the model that explains as many points as possible within some threshold?",
+    "options": [
+      "RANSAC",
+      "IRLS",
+      "Least squares fit"
+    ],
+    "answer": [],
+    "question_type": "mcq"
+  },
+  {
+    "qid": "PQ.L11.Q4",
+    "source": "word",
+    "lecture_hint": "L11",
+    "section_hint": "",
+    "question_text": "Q5. Which method(s) reduce impact of outliers by reweighting points according to how well the model fits them?",
+    "options": [
+      "RANSAC",
+      "IRLS",
+      "Least squares fit",
+      "Robust least squares"
+    ],
+    "answer": [],
+    "question_type": "mcq"
+  },
+  {
+    "qid": "PQ.L11.Q5",
+    "source": "word",
+    "lecture_hint": "L11",
+    "section_hint": "",
+    "question_text": "Q6. Which method(s)  are best at handling lots of outliers if the noise level is not too high?",
+    "options": [
+      "RANSAC",
+      "Least squares",
+      "IRLS",
+      "Robust least squares"
+    ],
+    "answer": [],
+    "question_type": "mcq"
+  },
+  {
+    "qid": "PQ.L11.Q6",
+    "source": "word",
+    "lecture_hint": "L11",
+    "section_hint": "",
+    "question_text": "Q7. Which method(s) are best at handling a mix of some outliers and moderate noise?",
+    "options": [
+      "RANSAC",
+      "Least squares",
+      "IRLS",
+      "Robust least squares"
+    ],
+    "answer": [],
+    "question_type": "mcq"
+  },
+  {
+    "qid": "PQ.L12.Q1",
+    "source": "word",
+    "lecture_hint": "L12",
+    "section_hint": "",
+    "question_text": "Q1. If I flip a fair coin (50/50 chance of heads or tails), what is the entropy of the outcome, measured in bits?",
+    "options": [
+      "0",
+      "0.5",
+      "1",
+      "-1"
+    ],
+    "answer": [],
+    "question_type": "numeric"
+  },
+  {
+    "qid": "PQ.L12.Q2",
+    "source": "word",
+    "lecture_hint": "L12",
+    "section_hint": "",
+    "question_text": "Q2. What does H(X|Y), the conditional entropy of X given Y, measure?",
+    "options": [
+      "The uncertainty of X given a particular value of Y",
+      "How much information Y provides about X",
+      "The uncertainty of X that is expected to remain if I know the value of Y",
+      "None of these"
+    ],
+    "answer": [],
+    "question_type": "mcq"
+  },
+  {
+    "qid": "PQ.L12.Q3",
+    "source": "word",
+    "lecture_hint": "L12",
+    "section_hint": "",
+    "question_text": "Q3. If I'm trying to separate the green from red blocks, should I next split based on Type or Patrons?",
+    "options": [
+      "Type",
+      "Patrons"
+    ],
+    "answer": [],
+    "question_type": "mcq"
+  },
+  {
+    "qid": "PQ.L12.Q4",
+    "source": "word",
+    "lecture_hint": "L12",
+    "section_hint": "",
+    "question_text": "Q4. What is the regression tree minimizing? X are the input features and Y are the target values.",
+    "options": [
+      "Variance of X",
+      "Variance of Y",
+      "Conditional Variance of X given the tree model",
+      "Conditional Variance of Y given X and the tree model"
+    ],
+    "answer": [],
+    "question_type": "mcq"
+  },
+  {
+    "qid": "PQ.L12.Q5",
+    "source": "word",
+    "lecture_hint": "L12",
+    "section_hint": "",
+    "question_text": "Q5. Which of these classifiers has a decision function of the form below, where is is the input features?",
+    "options": [
+      "1-NN",
+      "Linear logistic regression",
+      "Linear SVM",
+      "SVM with RBF Kernel",
+      "Naive Bayes Classifier on Binary Features",
+      "Decision Tree"
+    ],
+    "answer": [],
+    "question_type": "mcq"
+  },
+  {
+    "qid": "PQ.L12.Q6",
+    "source": "word",
+    "lecture_hint": "L12",
+    "section_hint": "",
+    "question_text": "Q6. Which of these is most easily adapted to new training examples?",
+    "options": [
+      "1-NN",
+      "Linear logistic regression",
+      "Linear SVM",
+      "SVM with RBF Kernel",
+      "Naive Bayes Classifier on Binary Features",
+      "Decision Tree"
+    ],
+    "answer": [],
+    "question_type": "mcq"
+  },
+  {
+    "qid": "PQ.L12.Q7",
+    "source": "word",
+    "lecture_hint": "L12",
+    "section_hint": "",
+    "question_text": "Q7. Which of these is always able to achieve minimal error on the training set?",
+    "options": [
+      "1-NN",
+      "Linear logistic regression",
+      "Linear SVM",
+      "SVM with RBF Kernel",
+      "Naive Bayes Classifier on Binary Features",
+      "Decision Tree"
+    ],
+    "answer": [],
+    "question_type": "mcq"
+  },
+  {
+    "qid": "PQ.L12.Q8",
+    "source": "word",
+    "lecture_hint": "L12",
+    "section_hint": "",
+    "question_text": "Q8. Which of these is able to give a globally optimal solution to its objective function?",
+    "options": [
+      "Linear logistic regression",
+      "Linear SVM",
+      "SVM with RBF Kernel",
+      "Naive Bayes Classifier on Binary Features",
+      "Decision Tree"
+    ],
+    "answer": [],
+    "question_type": "mcq"
+  },
+  {
+    "qid": "PQ.L13.Q1",
+    "source": "word",
+    "lecture_hint": "L13",
+    "section_hint": "",
+    "question_text": "Q5. Estimate P(x=0 | y=0) using unweighted samples",
+    "options": [
+      "3/7",
+      "4/7",
+      "3/5",
+      "4/5",
+      "1/2"
+    ],
+    "answer": [],
+    "question_type": "mcq"
+  },
+  {
+    "qid": "PQ.L13.Q2",
+    "source": "word",
+    "lecture_hint": "L13",
+    "section_hint": "",
+    "question_text": "Q6. Estimate P(x=0 | y=0) using samples weighted by w",
+    "options": [
+      "3/7",
+      "4/7",
+      "3/5",
+      "4/5",
+      "1/2"
+    ],
+    "answer": [],
+    "question_type": "mcq"
+  },
+  {
+    "qid": "PQ.L13.Q3",
+    "source": "word",
+    "lecture_hint": "L13",
+    "section_hint": "",
+    "question_text": "Q7. Which of these has low bias but high variance?",
+    "options": [
+      "Decision tree with high depth",
+      "Decision tree with low depth"
+    ],
+    "answer": [],
+    "question_type": "mcq"
+  },
+  {
+    "qid": "PQ.L13.Q4",
+    "source": "word",
+    "lecture_hint": "L13",
+    "section_hint": "",
+    "question_text": "Q8. Why does random forests work better than training one decision tree?",
+    "options": [
+      "Average predictions from many large trees -- large trees have low bias, and averaging reduces the variance",
+      "Average predictions from many small trees -- small trees have low variance, and averaging reduces the bias",
+      "Incrementally train large trees to fix the mistakes of previously learned trees, and combine their predictions -- small trees have low bias, and focusing on mistakes of previous learners reduces variance",
+      "Incrementally train small trees to fix the mistakes of previously learned trees, and combine their predictions -- small trees have low variance, and focusing on mistakes of previous learners reduces bias"
+    ],
+    "answer": [],
+    "question_type": "mcq"
+  },
+  {
+    "qid": "PQ.L13.Q5",
+    "source": "word",
+    "lecture_hint": "L13",
+    "section_hint": "",
+    "question_text": "Q9. Why does boosted decision trees work better than training one decision tree?",
+    "options": [
+      "Average predictions from many large trees -- large trees have low bias, and averaging reduces the variance",
+      "Average predictions from many small trees -- small trees have low variance, and averaging reduces the bias",
+      "Incrementally train large trees to fix the mistakes of previously learned trees, and combine their predictions -- small trees have low bias, and focusing on mistakes of previous learners reduces variance",
+      "Incrementally train small trees to fix the mistakes of previously learned trees, and combine their predictions -- small trees have low variance, and focusing on mistakes of previous learners reduces bias"
+    ],
+    "answer": [],
+    "question_type": "mcq"
+  },
+  {
+    "qid": "PQ.L14.Q1",
+    "source": "word",
+    "lecture_hint": "L14",
+    "section_hint": "",
+    "question_text": "Q1. Select the true statements",
+    "options": [
+      "Unlike SVM, linear logistic regression loss always adds a non-zero penalty over all training data points.",
+      "The PEGASUS algorithm computes the gradient for the optimization algorithm using only one sample out of the training data points – instead of using the whole dataset – thus increasing its computational efficiency.",
+      "PEGASUS has the disadvantage that the larger the training dataset, the slower it can be optimized to reach a particular test error."
+    ],
+    "answer": [],
+    "question_type": "multi_select"
+  },
+  {
+    "qid": "PQ.L14.Q2",
+    "source": "word",
+    "lecture_hint": "L14",
+    "section_hint": "",
+    "question_text": "Q2. Which of these algorithms’ objective functions have a single local optimum (i.e. the only local optimum is the global optimum)?",
+    "options": [
+      "Logistic regression",
+      "Linear regression",
+      "Kernelized SVM",
+      "EM algorithm",
+      "K-means"
+    ],
+    "answer": [],
+    "question_type": "mcq"
+  },
+  {
+    "qid": "PQ.L14.Q3",
+    "source": "word",
+    "lecture_hint": "L14",
+    "section_hint": "",
+    "question_text": "Q3. Which of these can a perceptron fit with 0 training error?",
+    "options": [],
+    "answer": [],
+    "question_type": "mcq"
+  },
+  {
+    "qid": "PQ.L14.Q4",
+    "source": "word",
+    "lecture_hint": "L14",
+    "section_hint": "",
+    "question_text": "Q4. Select the true statements",
+    "options": [
+      "Gradient descent takes a step toward the minimizing a loss based on the loss gradient at the current parameter values",
+      "Stochastic Gradient Descent (SGD) computes the gradient using a subset of the samples at each iteration",
+      "Full-batch gradient descent (GD) guarantees an improvement in the objective at every step",
+      "GD offers more stable progression toward the objective than mini-batch SGD",
+      "SGD is able to reach better solutions for linear models than GD",
+      "SGD optimization tends to be faster than GD",
+      "SGD is better at escaping local minima than GD",
+      "Understanding SGD is critical for practice of deep learning, even if you don’t care about efficiency"
+    ],
+    "answer": [],
+    "question_type": "multi_select"
+  },
+  {
+    "qid": "PQ.L15.Q1",
+    "source": "word",
+    "lecture_hint": "L15",
+    "section_hint": "",
+    "question_text": "Q1. True or False: Non-linear activations are an essential part of MLPs because a sequence of purely linear operations reduces to a single linear operation.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": [],
+    "question_type": "tf"
+  },
+  {
+    "qid": "PQ.L15.Q2",
+    "source": "word",
+    "lecture_hint": "L15",
+    "section_hint": "",
+    "question_text": "Q2. Why might using sigmoid activation in a many-layer network cause optimization difficulties?",
+    "options": [
+      "Sigmoids can only output values between 0 and 1, which may not provide enough range",
+      "The gradient of the sigmoid is not defined everywhere",
+      "With a long chain of gradients that are less than 1, the gradient becomes vanishingly small."
+    ],
+    "answer": [],
+    "question_type": "mcq"
+  },
+  {
+    "qid": "PQ.L15.Q3",
+    "source": "word",
+    "lecture_hint": "L15",
+    "section_hint": "",
+    "question_text": "Q3. Why might use of ReLU activation functions lead to better optimization?",
+    "options": [
+      "The gradient is 1 for positive inputs, so even with several layers you can have a large gradient",
+      "The ReLU has the same form as the hinge loss, which is shown to have good generalization properties",
+      "The ReLU activation is efficient to compute"
+    ],
+    "answer": [],
+    "question_type": "mcq"
+  },
+  {
+    "qid": "PQ.L15.Q4",
+    "source": "word",
+    "lecture_hint": "L15",
+    "section_hint": "",
+    "question_text": "Q4. What terms does the error gradient for w1 (dE/dw1) include? Assume each node is a linear function (no ReLU) and squared error loss wrt target y.",
+    "options": [
+      "x1",
+      "x2",
+      "w1",
+      "h1",
+      "w6*w0",
+      "w9*w0",
+      "(out-y)"
+    ],
+    "answer": [],
+    "question_type": "mcq"
+  },
+  {
+    "qid": "PQ.L16.Q1",
+    "source": "word",
+    "lecture_hint": "L16",
+    "section_hint": "",
+    "question_text": "Q1. Which of these are true about convolutional networks (CNNs)?",
+    "options": [
+      "CNNs are only applicable to images and other data with 2D structure",
+      "CNNs encode local patterns in a translation-invariant way",
+      "CNNs use pooling to extend the \"receptive field\" (portion of the image considered) of their filters",
+      "Convolutional layers require more parameters than fully connected layers to encode the same number of features"
+    ],
+    "answer": [],
+    "question_type": "multi_select"
+  },
+  {
+    "qid": "PQ.L16.Q2",
+    "source": "word",
+    "lecture_hint": "L16",
+    "section_hint": "",
+    "question_text": "Q2. Why were neural networks less effective than other approaches for many years? (select any major factors)",
+    "options": [
+      "Deep networks were difficult to optimize due to the vanishing gradient problem",
+      "Most datasets were not big enough to properly fit / benefit from deep networks",
+      "The loss functions for existing benchmarks were not suited to deep learning",
+      "Deep learning requires much more computation than most other methods to be effective",
+      "The main optimization concepts backpropagation and SGD had not yet been discovered"
+    ],
+    "answer": [],
+    "question_type": "multi_select"
+  },
+  {
+    "qid": "PQ.L16.Q3",
+    "source": "word",
+    "lecture_hint": "L16",
+    "section_hint": "",
+    "question_text": "Q3. Which of these made many-layer networks easier to optimize?",
+    "options": [
+      "Sigmoid activation",
+      "ReLU activation",
+      "Bottleneck layers",
+      "Convolutional layers",
+      "Skip connections",
+      "Batch normalization"
+    ],
+    "answer": [],
+    "question_type": "mcq"
+  },
+  {
+    "qid": "PQ.L16.Q4",
+    "source": "word",
+    "lecture_hint": "L16",
+    "section_hint": "",
+    "question_text": "Q4. Which of these are components of the Adam optimizer?",
+    "options": [
+      "Compute the gradient of the weights wrt the loss",
+      "Momentum encourages large changes in directions with consistent gradient",
+      "Normalize each weight's update by the total magnitude of its past gradients to improve stability",
+      "Normalize each weight's update by the moving average magnitude of its past gradients"
+    ],
+    "answer": [],
+    "question_type": "mcq"
+  },
+  {
+    "qid": "PQ.L17.Q1",
+    "source": "word",
+    "lecture_hint": "L17",
+    "section_hint": "",
+    "question_text": "Q1. Which of these are important parameters to set up before training a deep model?",
+    "options": [
+      "Model specification",
+      "Number of epochs",
+      "Batch size",
+      "Target validation error rate",
+      "Learning rate/schedule",
+      "Loss function(s)"
+    ],
+    "answer": [],
+    "question_type": "mcq"
+  },
+  {
+    "qid": "PQ.L17.Q2",
+    "source": "word",
+    "lecture_hint": "L17",
+    "section_hint": "",
+    "question_text": "Q2. In training, which of these two steps need to switch their order?",
+    "options": [
+      "Get input and target labels for current batch",
+      "Predict",
+      "Zero the gradients",
+      "Compute gradients",
+      "Compute loss",
+      "Update weights"
+    ],
+    "answer": [],
+    "question_type": "mcq"
+  },
+  {
+    "qid": "PQ.L17.Q3",
+    "source": "word",
+    "lecture_hint": "L17",
+    "section_hint": "",
+    "question_text": "Q3. What is the purpose of data augmentation? (\"bias\" and \"variance\" here used in the bias-variance trade-off sense)",
+    "options": [
+      "To reduce variance, synthetically expand the training set by transforming original inputs in a way that does not change their target labels",
+      "To reduce bias, synthetically expand the training set by transforming original inputs in a way that does not change their target labels",
+      "To reduce computation, compress the input features",
+      "To reduce bias, augment the input features, for instance with sinusoidal encoding"
+    ],
+    "answer": [],
+    "question_type": "mcq"
+  },
+  {
+    "qid": "PQ.L17.Q4",
+    "source": "word",
+    "lecture_hint": "L17",
+    "section_hint": "",
+    "question_text": "Q4. I've trained a classifier on ImageNet and want to adapt it to classify models of cars.  I have 5 examples each of 100 car models.  What is a good strategy for adaption?",
+    "options": [
+      "Retrain the model from scratch on the car dataset",
+      "Fine-tune the model on the car dataset",
+      "Freeze the encoder and train a linear classification layer (linear probe) on the car dataset",
+      "Use the original ImageNet classifier without modification"
+    ],
+    "answer": [],
+    "question_type": "mcq"
+  },
+  {
+    "qid": "PQ.L17.Q5",
+    "source": "word",
+    "lecture_hint": "L17",
+    "section_hint": "",
+    "question_text": "Q5. I've trained a classifier on ImageNet and want to adapt it to classify models of cars.  I have 100 examples each of 100 car models.  What is a good strategy for adaption?",
+    "options": [
+      "Retrain the model from scratch on the car dataset",
+      "Fine-tune the model on the car dataset",
+      "Freeze the encoder and train a linear classification layer (linear probe) on the car dataset",
+      "Use the original ImageNet classifier without modification"
+    ],
+    "answer": [],
+    "question_type": "mcq"
+  },
+  {
+    "qid": "PQ.L17.Q6",
+    "source": "word",
+    "lecture_hint": "L17",
+    "section_hint": "",
+    "question_text": "Q6. If I am fine-tuning a model using SGD with momentum, what is the most sensitive parameter?",
+    "options": [
+      "Batch size",
+      "Number of epochs",
+      "Learning rate",
+      "Type of data augmentation"
+    ],
+    "answer": [],
+    "question_type": "mcq"
+  },
+  {
+    "qid": "PQ.L18.Q1",
+    "source": "word",
+    "lecture_hint": "L18",
+    "section_hint": "",
+    "question_text": "Q1. Which of these tokenizations can create a unique representation for any possible character string?",
+    "options": [
+      "Character",
+      "Subword",
+      "Word"
+    ],
+    "answer": [],
+    "question_type": "mcq"
+  },
+  {
+    "qid": "PQ.L18.Q2",
+    "source": "word",
+    "lecture_hint": "L18",
+    "section_hint": "",
+    "question_text": "Q2. If training a subword tokenizer from this text sequence, which two characters would be merged first?  Select multiple if tied.  E.g. if \"t\" + \"h\" are to be merged, select \"th\".",
+    "options": [
+      "And then I sing, \"La la la la la la la la la...\"",
+      "La",
+      "si",
+      "la",
+      "_l",
+      "none of these"
+    ],
+    "answer": [],
+    "question_type": "multi_select"
+  },
+  {
+    "qid": "PQ.L18.Q3",
+    "source": "word",
+    "lecture_hint": "L18",
+    "section_hint": "",
+    "question_text": "Q3. Select which of these statements are true",
+    "options": [
+      "In subword tokenization, the subword tokens are formed based on statistical analysis of a text corpus",
+      "A disadvantage of word tokenizers, compared to subword tokenizers, is the failure to distinguish between different meanings of the same word (e.g. “The captain sat on a log and made a note in his log that the log of 1 is 0.”",
+      "The meaning of a word comes from the arrangement of its characters."
+    ],
+    "answer": [],
+    "question_type": "multi_select"
+  },
+  {
+    "qid": "PQ.L18.Q4",
+    "source": "word",
+    "lecture_hint": "L18",
+    "section_hint": "",
+    "question_text": "Q4. Select which layer type(s) each statement applies to",
+    "options": [
+      "Attention",
+      "Convolution",
+      "Linear",
+      "Output depends on order of inputs",
+      "Uses the same weights to compose features at different positions in the image or sequence",
+      "Most of the compute is in linear operations",
+      "Assumes a particular neighborhood structure of the inputs",
+      "Output depends on order of inputs",
+      "Uses the same weights to compose features at different positions in the image or sequence",
+      "Most of the compute is in linear operations",
+      "Assumes a particular neighborhood structure of the inputs"
+    ],
+    "answer": [],
+    "question_type": "multi_select"
+  },
+  {
+    "qid": "PQ.L19.Q1",
+    "source": "word",
+    "lecture_hint": "L19",
+    "section_hint": "",
+    "question_text": "Q2.  Select which layer type(s) each statement applies to (can be one, both, or neither)",
+    "options": [
+      "Convolution",
+      "Attention",
+      "At each position, feature values are updated based on other features in the image.",
+      "The feature values at a position are updated only based on the features of other nearby positions",
+      "Unless the features encode position, the processing is completely independent of position.",
+      "Each feature vector is updated as a weighted average of the linear projections of all the features. The same projections are used for all feature vectors.",
+      "Each feature vector is updated as a linear projection of nearby feature vectors.  The same projection is used to update the feature vector at each position.",
+      "At each position, feature values are updated based on other features in the image.",
+      "The feature values at a position are updated only based on the features of other nearby positions",
+      "Unless the features encode position, the processing is completely independent of position.",
+      "Each feature vector is updated as a weighted average of the linear projections of all the features. The same projections are used for all feature vectors.",
+      "Each feature vector is updated as a linear projection of nearby feature vectors.  The same projection is used to update the feature vector at each position."
+    ],
+    "answer": [],
+    "question_type": "multi_select"
+  },
+  {
+    "qid": "PQ.L19.Q2",
+    "source": "word",
+    "lecture_hint": "L19",
+    "section_hint": "",
+    "question_text": "Q3. What is BERT Pre-trained to do?",
+    "options": [
+      "Predict the next word",
+      "Masked language modeling, filling in missing words or replacing incorrect words",
+      "Predict whether one sentence follows another",
+      "Translate English to French"
+    ],
+    "answer": [],
+    "question_type": "mcq"
+  },
+  {
+    "qid": "PQ.L19.Q3",
+    "source": "word",
+    "lecture_hint": "L19",
+    "section_hint": "",
+    "question_text": "Q4. What do the ViT and BERT have in common?",
+    "options": [
+      "Tokenized input (of image or text)",
+      "Add positional encoding to token vector",
+      "Add sentence embedding to token vector",
+      "Encoder is a stack of transformer blocks",
+      "Decoder is a simple linear layer or MLP",
+      "CLS token is used for categorical prediction"
+    ],
+    "answer": [],
+    "question_type": "mcq"
+  },
+  {
+    "qid": "PQ.L20.Q1",
+    "source": "word",
+    "lecture_hint": "L20",
+    "section_hint": "",
+    "question_text": "Q1. What is the training task of GPT3?",
+    "options": [
+      "Fill in the blank",
+      "Sentence classification",
+      "Predict the next token",
+      "Suite of benchmark tasks"
+    ],
+    "answer": [],
+    "question_type": "mcq"
+  },
+  {
+    "qid": "PQ.L20.Q2",
+    "source": "word",
+    "lecture_hint": "L20",
+    "section_hint": "",
+    "question_text": "Q2. Which of these applies to both GPT3 and BERT?",
+    "options": [
+      "Network architecture based on transformers",
+      "Pretraining by next token prediction",
+      "Adapt to target tasks by fine-tuning"
+    ],
+    "answer": [],
+    "question_type": "mcq"
+  },
+  {
+    "qid": "PQ.L20.Q3",
+    "source": "word",
+    "lecture_hint": "L20",
+    "section_hint": "",
+    "question_text": "Q3. What is CLIP trained to do?",
+    "options": [
+      "Generate the words of a caption",
+      "Make correct image-text pairs have much higher similarity than incorrect image-text pairs",
+      "Fill in the missing words of a caption",
+      "Generate an image given a caption"
+    ],
+    "answer": [],
+    "question_type": "mcq"
+  },
+  {
+    "qid": "PQ.L20.Q4",
+    "source": "word",
+    "lecture_hint": "L20",
+    "section_hint": "",
+    "question_text": "Q4. How can you use CLIP to solve a new task without losing CLIP's general ability to match image to text?",
+    "options": [
+      "Train a linear classifier that operates on the CLIP image encoding",
+      "Apply CLIP \"zero shot\" by encoding the text labels of the new task",
+      "Fine-tune the CLIP image encoder to improve performance on the target task"
+    ],
+    "answer": [],
+    "question_type": "mcq"
+  },
+  {
+    "qid": "PQ.L23.Q1",
+    "source": "word",
+    "lecture_hint": "L23",
+    "section_hint": "",
+    "question_text": "Q1. What are differences between time series problems and other regression problems?",
+    "options": [
+      "Time series often are unbounded",
+      "Time series often considers trends and cycles at multiple scales",
+      "Deep networks tend to be more applicable to time series"
+    ],
+    "answer": [],
+    "question_type": "mcq"
+  },
+  {
+    "qid": "PQ.L23.Q2",
+    "source": "word",
+    "lecture_hint": "L23",
+    "section_hint": "",
+    "question_text": "Q2. Which of these are used for prediction in SARIMA but not ARIMA?",
+    "options": [
+      "Local differences",
+      "Periodic long range differences",
+      "Forecasting error",
+      "Convolution"
+    ],
+    "answer": [],
+    "question_type": "mcq"
+  },
+  {
+    "qid": "PQ.L23.Q3",
+    "source": "word",
+    "lecture_hint": "L23",
+    "section_hint": "",
+    "question_text": "Q3. Why are SARIMA and boosted regression trees often preferred over deep network approaches for time series forecasting?",
+    "options": [
+      "Prediction accuracy",
+      "Interpretabilitiy",
+      "Controllability",
+      "Computational cost"
+    ],
+    "answer": [],
+    "question_type": "mcq"
+  },
+  {
+    "qid": "PQ.L23.Q4",
+    "source": "word",
+    "lecture_hint": "L23",
+    "section_hint": "",
+    "question_text": "Q4. Which of these are true about audio classification?",
+    "options": [
+      "It's common to directly use wav data directly as features",
+      "An initial step is often to convert into amplitude into each frequency range over time",
+      "A big part of speech recognition is classifying small time windows of sound into characters",
+      "Transformers and 2D CNNs are often applied to audio"
+    ],
+    "answer": [],
+    "question_type": "multi_select"
+  },
+  {
+    "qid": "PQ.L25.Q1",
+    "source": "word",
+    "lecture_hint": "L25",
+    "section_hint": "",
+    "question_text": "Q1. Which of these tasks is most appropriate for reinforcement learning?",
+    "options": [
+      "Predict the value of a stock in the next day",
+      "Predict whether a given trader will buy, sell, or hold on the next day",
+      "Learn whether to buy, sell, or hold a stock in order to maximize profit"
+    ],
+    "answer": [],
+    "question_type": "mcq"
+  },
+  {
+    "qid": "PQ.L25.Q2",
+    "source": "word",
+    "lecture_hint": "L25",
+    "section_hint": "",
+    "question_text": "Q2. Which of these tasks is most appropriate for reinforcement learning?",
+    "options": [
+      "Classifying faces",
+      "Clustering documents into similar topics",
+      "Making a robot walk",
+      "Estimating the risk of disease progression"
+    ],
+    "answer": [],
+    "question_type": "mcq"
+  },
+  {
+    "qid": "PQ.L25.Q3",
+    "source": "word",
+    "lecture_hint": "L25",
+    "section_hint": "",
+    "question_text": "Q3. In learning to play Atari games, what would happen if we set the reward discount factor to 0?",
+    "options": [],
+    "answer": [],
+    "question_type": "mcq"
+  },
+  {
+    "qid": "PQ.L25.Q4",
+    "source": "word",
+    "lecture_hint": "L25",
+    "section_hint": "",
+    "question_text": "Q4. In learning to play Atari games, what would happen if we set the reward discount factor to 1?",
+    "options": [],
+    "answer": [],
+    "question_type": "mcq"
+  },
+  {
+    "qid": "PQ.L25.Q5",
+    "source": "word",
+    "lecture_hint": "L25",
+    "section_hint": "",
+    "question_text": "Q5. Why does the PPO objective clip the ratio of new to old policy likelihoods?",
+    "options": [],
+    "answer": [],
+    "question_type": "mcq"
+  },
+  {
+    "qid": "PQ.L25.Q6",
+    "source": "word",
+    "lecture_hint": "L25",
+    "section_hint": "",
+    "question_text": "Q6. Which of these are not part of PPO?",
+    "options": [
+      "Learn a function that outputs the value of a state",
+      "Define a reward function",
+      "Set clipping parameters and objective weights",
+      "Learn a function that predicts the value that will result from a given action"
+    ],
+    "answer": [],
+    "question_type": "mcq"
+  },
+  {
+    "qid": "PQ.L25.Q7",
+    "source": "word",
+    "lecture_hint": "L25",
+    "section_hint": "",
+    "question_text": "Q7. GPT learns to predict the most likely next word.  Which RL approach is this most related to?",
+    "options": [
+      "Behavioral cloning",
+      "Q-Learning",
+      "Policy learning",
+      "World model"
+    ],
+    "answer": [],
+    "question_type": "mcq"
+  },
+  {
+    "qid": "PQ.L25.Q8",
+    "source": "word",
+    "lecture_hint": "L25",
+    "section_hint": "",
+    "question_text": "Q8. If you wanted to train a general purpose robot that can learn to do many tasks, which approach would you choose?",
+    "options": [
+      "Behavioral cloning",
+      "Q-Learning",
+      "Policy learning",
+      "World model"
+    ],
+    "answer": [],
+    "question_type": "mcq"
+  }
+]
